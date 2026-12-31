@@ -218,3 +218,5 @@ class AuthService:
             details=details or {},
             ip_address=ip_address,
         )
+
+# [PR-013] Enforce credential verification, JWT issuance, and lockout
