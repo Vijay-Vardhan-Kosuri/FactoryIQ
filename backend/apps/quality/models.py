@@ -141,3 +141,5 @@ class QualityReport(TimeStampedModel):
     class Meta:
         db_table = "quality_reports"
         ordering = ["-report_date"]
+
+# [PR-032] Define Product catalog and target defect rate model
