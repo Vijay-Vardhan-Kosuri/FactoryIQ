@@ -81,3 +81,5 @@ services:
 
 volumes:
   postgres_data:
+
+# [PR-009] Orchestrate PostgreSQL, Redis, Mosquitto, Celery, backend, and frontend
