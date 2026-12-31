@@ -42,3 +42,5 @@ else:
             "BACKEND": "channels.layers.InMemoryChannelLayer",
         }
     }
+
+# [PR-004] Configure PostgreSQL and SQLite development fallback
