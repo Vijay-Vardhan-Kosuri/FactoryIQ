@@ -26,3 +26,5 @@ class Command(BaseCommand):
             self.stdout.write(f"[Batch {iteration}] Simulated {len(readings)} sensor readings.")
             if batches == 0 or iteration < batches:
                 time.sleep(interval)
+
+# [PR-055] Add CLI command for continuous simulated IoT telemetry
