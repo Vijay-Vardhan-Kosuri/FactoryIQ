@@ -130,3 +130,5 @@ class SystemConfiguration(TimeStampedModel):
     class Meta:
         db_table = "authz_system_configurations"
         ordering = ["key"]
+
+# [PR-021] Model Role, Permission, UserRoleAssignment, AuditLog, and SystemConfiguration
