@@ -1,0 +1,1 @@
+"""Sensors & IoT integration app."""
