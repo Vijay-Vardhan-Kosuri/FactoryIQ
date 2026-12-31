@@ -1,17 +1,29 @@
 """ProductionCost and EnergyConsumption models."""
+
 from django.db import models
+
 from apps.core.models import TimeStampedModel
 
 
 class ProductionCost(TimeStampedModel):
     """Tracks manufacturing expenses and estimated vs actual cost variance."""
 
-    factory = models.ForeignKey("factories.Factory", on_delete=models.CASCADE, related_name="production_costs")
+    factory = models.ForeignKey(
+        "factories.Factory", on_delete=models.CASCADE, related_name="production_costs"
+    )
     production_line = models.ForeignKey(
-        "factories.ProductionLine", on_delete=models.SET_NULL, null=True, blank=True, related_name="costs"
+        "factories.ProductionLine",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="costs",
     )
     production_order = models.ForeignKey(
-        "production.ProductionOrder", on_delete=models.SET_NULL, null=True, blank=True, related_name="costs"
+        "production.ProductionOrder",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="costs",
     )
     period_date = models.DateField(db_index=True)
     raw_material_cost = models.DecimalField(max_digits=12, decimal_places=2, default=0)
@@ -55,8 +67,12 @@ class ProductionCost(TimeStampedModel):
 class EnergyConsumption(TimeStampedModel):
     """Daily machine energy consumption and electricity cost."""
 
-    factory = models.ForeignKey("factories.Factory", on_delete=models.CASCADE, related_name="energy_records")
-    machine = models.ForeignKey("machines.Machine", on_delete=models.CASCADE, related_name="energy_records")
+    factory = models.ForeignKey(
+        "factories.Factory", on_delete=models.CASCADE, related_name="energy_records"
+    )
+    machine = models.ForeignKey(
+        "machines.Machine", on_delete=models.CASCADE, related_name="energy_records"
+    )
     recorded_date = models.DateField(db_index=True)
     kwh_consumed = models.FloatField(default=0.0)
     peak_demand_kw = models.FloatField(default=0.0)

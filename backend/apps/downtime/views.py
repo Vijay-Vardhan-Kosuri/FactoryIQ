@@ -1,5 +1,7 @@
 """Downtime serializers, ML prediction service, views, and URLs."""
+
 from datetime import timedelta
+
 import numpy as np
 from django.db.models import Count, Sum
 from django.utils import timezone
@@ -7,8 +9,14 @@ from rest_framework import serializers, status, viewsets
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from apps.authorization.permissions import FactoryScopeMixin, HasRBACPermission, get_accessible_factory_ids
+
+from apps.authorization.permissions import (
+    FactoryScopeMixin,
+    HasRBACPermission,
+    get_accessible_factory_ids,
+)
 from apps.machines.models import Machine
+
 from .models import DowntimePrediction, DowntimeRecord
 
 
@@ -20,10 +28,23 @@ class DowntimeRecordSerializer(serializers.ModelSerializer):
     class Meta:
         model = DowntimeRecord
         fields = [
-            "id", "factory", "factory_name", "production_line", "machine",
-            "machine_code", "machine_name", "downtime_type", "root_cause_category",
-            "start_time", "end_time", "duration_minutes", "estimated_cost",
-            "root_cause_notes", "corrective_action", "reported_by", "created_at",
+            "id",
+            "factory",
+            "factory_name",
+            "production_line",
+            "machine",
+            "machine_code",
+            "machine_name",
+            "downtime_type",
+            "root_cause_category",
+            "start_time",
+            "end_time",
+            "duration_minutes",
+            "estimated_cost",
+            "root_cause_notes",
+            "corrective_action",
+            "reported_by",
+            "created_at",
         ]
 
 
@@ -35,9 +56,18 @@ class DowntimePredictionSerializer(serializers.ModelSerializer):
     class Meta:
         model = DowntimePrediction
         fields = [
-            "id", "machine", "machine_code", "machine_name", "factory_name",
-            "downtime_probability", "risk_level", "estimated_downtime_cost",
-            "primary_risk_factor", "recommended_action", "is_simulated_data", "predicted_at",
+            "id",
+            "machine",
+            "machine_code",
+            "machine_name",
+            "factory_name",
+            "downtime_probability",
+            "risk_level",
+            "estimated_downtime_cost",
+            "primary_risk_factor",
+            "recommended_action",
+            "is_simulated_data",
+            "predicted_at",
         ]
 
 
@@ -47,19 +77,27 @@ class DowntimeMLService:
     @staticmethod
     def predict_for_machine(machine: Machine) -> DowntimePrediction:
         since = timezone.now() - timedelta(days=30)
-        recent_incidents = DowntimeRecord.objects.filter(machine=machine, start_time__gte=since).count()
+        recent_incidents = DowntimeRecord.objects.filter(
+            machine=machine, start_time__gte=since
+        ).count()
         logit = (
             -1.4
             + 0.03 * max(machine.temperature - 60.0, 0.0)
             + 0.42 * max(machine.vibration - 2.4, 0.0)
             + 0.25 * recent_incidents
-            + (1.2 if machine.status in (Machine.STATUS_BREAKDOWN, Machine.STATUS_MAINTENANCE) else 0.0)
+            + (
+                1.2
+                if machine.status in (Machine.STATUS_BREAKDOWN, Machine.STATUS_MAINTENANCE)
+                else 0.0
+            )
         )
         prob_pct = round(float(1.0 / (1.0 + np.exp(-logit))) * 100.0, 2)
 
         if prob_pct >= 75:
             risk = "critical"
-            action_text = "Schedule immediate maintenance intervention and prepare standby line capacity."
+            action_text = (
+                "Schedule immediate maintenance intervention and prepare standby line capacity."
+            )
         elif prob_pct >= 50:
             risk = "high"
             action_text = "Inspect mechanical/thermal subsystems within 24 hours to avert unplanned stoppages."
@@ -70,7 +108,11 @@ class DowntimeMLService:
             risk = "low"
             action_text = "Low downtime risk; maintain standard preventive schedule."
 
-        factor = "Vibration & Incident Frequency" if machine.vibration > 2.5 else "Thermal & Operating Load"
+        factor = (
+            "Vibration & Incident Frequency"
+            if machine.vibration > 2.5
+            else "Thermal & Operating Load"
+        )
         est_cost = round((prob_pct / 100.0) * machine.rated_capacity_per_hour * 45.0, 2)
 
         return DowntimePrediction.objects.create(
@@ -136,7 +178,9 @@ class RunDowntimePredictionView(APIView):
         if factory_ids is not None:
             qs = qs.filter(factory_id__in=factory_ids)
         preds = [DowntimeMLService.predict_for_machine(m) for m in qs[:30]]
-        return Response(DowntimePredictionSerializer(preds, many=True).data, status=status.HTTP_201_CREATED)
+        return Response(
+            DowntimePredictionSerializer(preds, many=True).data, status=status.HTTP_201_CREATED
+        )
 
 
 class DowntimeSummaryView(APIView):
@@ -157,8 +201,14 @@ class DowntimeSummaryView(APIView):
             total_cost=Sum("estimated_cost"),
             incident_count=Count("id"),
         )
-        by_cause = list(qs.values("root_cause_category").annotate(minutes=Sum("duration_minutes"), count=Count("id")))
-        by_type = list(qs.values("downtime_type").annotate(minutes=Sum("duration_minutes"), count=Count("id")))
+        by_cause = list(
+            qs.values("root_cause_category").annotate(
+                minutes=Sum("duration_minutes"), count=Count("id")
+            )
+        )
+        by_type = list(
+            qs.values("downtime_type").annotate(minutes=Sum("duration_minutes"), count=Count("id"))
+        )
         return Response(
             {
                 "total_downtime_hours": round((agg.get("total_minutes") or 0.0) / 60.0, 2),

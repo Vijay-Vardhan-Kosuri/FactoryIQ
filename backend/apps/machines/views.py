@@ -1,10 +1,13 @@
 """Views for machines and machine performance analytics."""
+
 from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+
 from apps.authorization.permissions import FactoryScopeMixin, HasRBACPermission
 from apps.authorization.services import AuditService
+
 from .models import Machine
 from .serializers import MachineSerializer
 from .services import MachineAnalyticsService
@@ -33,11 +36,20 @@ class MachineViewSet(FactoryScopeMixin, viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         obj = serializer.save()
-        AuditService.log(self.request.user, "machine_created", "machines", "Machine", str(obj.id), {"code": obj.machine_code})
+        AuditService.log(
+            self.request.user,
+            "machine_created",
+            "machines",
+            "Machine",
+            str(obj.id),
+            {"code": obj.machine_code},
+        )
 
     def perform_destroy(self, instance):
         instance.soft_delete()
-        AuditService.log(self.request.user, "machine_deleted", "machines", "Machine", str(instance.id))
+        AuditService.log(
+            self.request.user, "machine_deleted", "machines", "Machine", str(instance.id)
+        )
 
     @action(detail=True, methods=["get"])
     def oee(self, request, pk=None):
@@ -57,7 +69,10 @@ class MachineViewSet(FactoryScopeMixin, viewsets.ModelViewSet):
         new_status = request.data.get("status")
         valid_statuses = {c[0] for c in Machine.STATUS_CHOICES}
         if new_status not in valid_statuses:
-            return Response({"error": {"code": "invalid_status", "message": "Invalid machine status."}}, status=400)
+            return Response(
+                {"error": {"code": "invalid_status", "message": "Invalid machine status."}},
+                status=400,
+            )
         old_status = machine.status
         machine.status = new_status
         machine.save(update_fields=["status", "updated_at"])

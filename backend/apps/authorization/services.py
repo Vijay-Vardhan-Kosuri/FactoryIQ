@@ -1,6 +1,9 @@
 """RBAC and AuditLog service layer."""
+
 from django.db import transaction
+
 from apps.core.exceptions import ServiceError
+
 from .models import AuditLog, Permission, Role, UserRoleAssignment
 
 DEFAULT_PERMISSIONS = [
@@ -34,52 +37,123 @@ DEFAULT_PERMISSIONS = [
 ROLE_PERMISSION_MATRIX = {
     Role.SUPER_ADMIN: [p[0] for p in DEFAULT_PERMISSIONS],
     Role.FACTORY_MANAGER: [
-        "dashboard.view", "factories.view", "factories.manage",
-        "production.view", "machines.view", "sensors.view",
-        "predictive.view", "costs.view", "costs.manage",
-        "quality.view", "downtime.view", "maintenance.view", "reports.view",
+        "dashboard.view",
+        "factories.view",
+        "factories.manage",
+        "production.view",
+        "machines.view",
+        "sensors.view",
+        "predictive.view",
+        "costs.view",
+        "costs.manage",
+        "quality.view",
+        "downtime.view",
+        "maintenance.view",
+        "reports.view",
     ],
     Role.PRODUCTION_MANAGER: [
-        "dashboard.view", "factories.view", "production.view",
-        "production.manage", "production.record", "machines.view",
-        "sensors.view", "quality.view", "downtime.view", "reports.view",
+        "dashboard.view",
+        "factories.view",
+        "production.view",
+        "production.manage",
+        "production.record",
+        "machines.view",
+        "sensors.view",
+        "quality.view",
+        "downtime.view",
+        "reports.view",
     ],
     Role.MAINTENANCE_ENGINEER: [
-        "dashboard.view", "factories.view", "machines.view", "machines.manage",
-        "sensors.view", "sensors.manage", "predictive.view", "predictive.train",
-        "downtime.view", "downtime.manage", "maintenance.view", "maintenance.manage",
+        "dashboard.view",
+        "factories.view",
+        "machines.view",
+        "machines.manage",
+        "sensors.view",
+        "sensors.manage",
+        "predictive.view",
+        "predictive.train",
+        "downtime.view",
+        "downtime.manage",
+        "maintenance.view",
+        "maintenance.manage",
         "reports.view",
     ],
     Role.QUALITY_INSPECTOR: [
-        "dashboard.view", "factories.view", "production.view",
-        "machines.view", "quality.view", "quality.manage", "reports.view",
+        "dashboard.view",
+        "factories.view",
+        "production.view",
+        "machines.view",
+        "quality.view",
+        "quality.manage",
+        "reports.view",
     ],
     Role.MACHINE_OPERATOR: [
-        "dashboard.view", "factories.view", "production.view",
-        "production.record", "machines.view", "sensors.view",
-        "maintenance.view", "downtime.view",
+        "dashboard.view",
+        "factories.view",
+        "production.view",
+        "production.record",
+        "machines.view",
+        "sensors.view",
+        "maintenance.view",
+        "downtime.view",
     ],
     Role.DATA_ANALYST: [
-        "dashboard.view", "factories.view", "production.view",
-        "machines.view", "sensors.view", "predictive.view",
-        "costs.view", "quality.view", "downtime.view", "reports.view",
+        "dashboard.view",
+        "factories.view",
+        "production.view",
+        "machines.view",
+        "sensors.view",
+        "predictive.view",
+        "costs.view",
+        "quality.view",
+        "downtime.view",
+        "reports.view",
     ],
 }
 
 ROLE_DESCRIPTIONS = {
-    Role.SUPER_ADMIN: ("Super Admin", "Complete platform access across all factories, users, and system settings."),
-    Role.FACTORY_MANAGER: ("Factory Manager", "Manage assigned factories, monitor performance, costs, and approve reports."),
-    Role.PRODUCTION_MANAGER: ("Production Manager", "Manage production schedules, orders, targets, and line efficiency."),
-    Role.MAINTENANCE_ENGINEER: ("Maintenance Engineer", "Monitor machine health, predictive alerts, downtime, and work orders."),
-    Role.QUALITY_INSPECTOR: ("Quality Inspector", "Manage product inspections, defect tracking, and quality approvals."),
-    Role.MACHINE_OPERATOR: ("Machine Operator", "Monitor assigned lines/machines and record production output."),
-    Role.DATA_ANALYST: ("Data Analyst", "Analyze operational trends, ML predictions, and export datasets."),
+    Role.SUPER_ADMIN: (
+        "Super Admin",
+        "Complete platform access across all factories, users, and system settings.",
+    ),
+    Role.FACTORY_MANAGER: (
+        "Factory Manager",
+        "Manage assigned factories, monitor performance, costs, and approve reports.",
+    ),
+    Role.PRODUCTION_MANAGER: (
+        "Production Manager",
+        "Manage production schedules, orders, targets, and line efficiency.",
+    ),
+    Role.MAINTENANCE_ENGINEER: (
+        "Maintenance Engineer",
+        "Monitor machine health, predictive alerts, downtime, and work orders.",
+    ),
+    Role.QUALITY_INSPECTOR: (
+        "Quality Inspector",
+        "Manage product inspections, defect tracking, and quality approvals.",
+    ),
+    Role.MACHINE_OPERATOR: (
+        "Machine Operator",
+        "Monitor assigned lines/machines and record production output.",
+    ),
+    Role.DATA_ANALYST: (
+        "Data Analyst",
+        "Analyze operational trends, ML predictions, and export datasets.",
+    ),
 }
 
 
 class AuditService:
     @staticmethod
-    def log(actor, action: str, module: str, target_type: str = "", target_id: str = "", details: dict | None = None, ip_address: str | None = None):
+    def log(
+        actor,
+        action: str,
+        module: str,
+        target_type: str = "",
+        target_id: str = "",
+        details: dict | None = None,
+        ip_address: str | None = None,
+    ):
         return AuditLog.objects.create(
             actor=actor,
             action=action,
@@ -113,8 +187,13 @@ class RBACService:
     @staticmethod
     @transaction.atomic
     def assign_role(actor, user, role: Role, factory=None, department=None) -> UserRoleAssignment:
-        if not (actor.is_superuser or actor.role_assignments.filter(is_active=True, role__code=Role.SUPER_ADMIN).exists()):
-            raise ServiceError("Only Super Admin can assign roles.", "privilege_escalation_blocked", 403)
+        if not (
+            actor.is_superuser
+            or actor.role_assignments.filter(is_active=True, role__code=Role.SUPER_ADMIN).exists()
+        ):
+            raise ServiceError(
+                "Only Super Admin can assign roles.", "privilege_escalation_blocked", 403
+            )
 
         assignment, created = UserRoleAssignment.objects.update_or_create(
             user=user,
@@ -140,8 +219,13 @@ class RBACService:
     @staticmethod
     @transaction.atomic
     def revoke_role(actor, assignment: UserRoleAssignment) -> None:
-        if not (actor.is_superuser or actor.role_assignments.filter(is_active=True, role__code=Role.SUPER_ADMIN).exists()):
-            raise ServiceError("Only Super Admin can revoke roles.", "privilege_escalation_blocked", 403)
+        if not (
+            actor.is_superuser
+            or actor.role_assignments.filter(is_active=True, role__code=Role.SUPER_ADMIN).exists()
+        ):
+            raise ServiceError(
+                "Only Super Admin can revoke roles.", "privilege_escalation_blocked", 403
+            )
         assignment.is_active = False
         assignment.save(update_fields=["is_active", "updated_at"])
         AuditService.log(

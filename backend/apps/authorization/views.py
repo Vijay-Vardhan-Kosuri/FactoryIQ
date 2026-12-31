@@ -1,9 +1,11 @@
 """RBAC, AuditLog, and SystemConfiguration views."""
+
 from django.contrib.auth import get_user_model
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+
 from .models import AuditLog, Permission, Role, SystemConfiguration, UserRoleAssignment
 from .permissions import HasRBACPermission
 from .serializers import (
@@ -33,7 +35,9 @@ class RoleViewSet(viewsets.ModelViewSet):
 
 
 class UserRoleAssignmentViewSet(viewsets.ModelViewSet):
-    queryset = UserRoleAssignment.objects.select_related("user", "role", "factory", "department").all()
+    queryset = UserRoleAssignment.objects.select_related(
+        "user", "role", "factory", "department"
+    ).all()
     serializer_class = UserRoleAssignmentSerializer
     permission_classes = [IsAuthenticated, HasRBACPermission]
     required_permission = "rbac.manage"
@@ -48,11 +52,16 @@ class UserRoleAssignmentViewSet(viewsets.ModelViewSet):
         user = User.objects.get(pk=user_id)
         role = Role.objects.get(pk=role_id)
         from apps.factories.models import Department, Factory
+
         factory = Factory.objects.get(pk=factory_id) if factory_id else None
         department = Department.objects.get(pk=department_id) if department_id else None
 
-        assignment = RBACService.assign_role(request.user, user, role, factory=factory, department=department)
-        return Response(UserRoleAssignmentSerializer(assignment).data, status=status.HTTP_201_CREATED)
+        assignment = RBACService.assign_role(
+            request.user, user, role, factory=factory, department=department
+        )
+        return Response(
+            UserRoleAssignmentSerializer(assignment).data, status=status.HTTP_201_CREATED
+        )
 
     @action(detail=True, methods=["post"])
     def revoke(self, request, pk=None):
@@ -78,8 +87,22 @@ class SystemConfigurationViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         obj = serializer.save(updated_by=self.request.user)
-        AuditService.log(self.request.user, "config_created", "authorization", "SystemConfiguration", str(obj.id), {"key": obj.key})
+        AuditService.log(
+            self.request.user,
+            "config_created",
+            "authorization",
+            "SystemConfiguration",
+            str(obj.id),
+            {"key": obj.key},
+        )
 
     def perform_update(self, serializer):
         obj = serializer.save(updated_by=self.request.user)
-        AuditService.log(self.request.user, "config_updated", "authorization", "SystemConfiguration", str(obj.id), {"key": obj.key})
+        AuditService.log(
+            self.request.user,
+            "config_updated",
+            "authorization",
+            "SystemConfiguration",
+            str(obj.id),
+            {"key": obj.key},
+        )

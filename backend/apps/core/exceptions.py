@@ -1,5 +1,7 @@
 """Centralized exception handling and domain exceptions."""
+
 import logging
+
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError
 from rest_framework import status

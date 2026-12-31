@@ -1,4 +1,5 @@
 """WebSocket consumer for real-time notifications."""
+
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
 
 

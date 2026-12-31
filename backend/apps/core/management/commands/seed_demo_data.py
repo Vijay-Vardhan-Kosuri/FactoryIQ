@@ -1,10 +1,13 @@
 """Management command to seed realistic industrial demo data."""
-from datetime import time, timedelta
+
 import random
+from datetime import time, timedelta
+
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
+
 from apps.authorization.models import Role, SystemConfiguration, UserRoleAssignment
 from apps.authorization.services import AuditService, RBACService
 from apps.cost_analysis.models import EnergyConsumption, ProductionCost
@@ -12,7 +15,12 @@ from apps.downtime.models import DowntimeRecord
 from apps.downtime.views import DowntimeMLService
 from apps.factories.models import Department, Factory, Operator, ProductionLine, Shift
 from apps.machines.models import Machine
-from apps.maintenance.models import FailureRecord, MaintenanceRecord, MaintenanceRequest, MaintenanceWorkOrder
+from apps.maintenance.models import (
+    FailureRecord,
+    MaintenanceRecord,
+    MaintenanceRequest,
+    MaintenanceWorkOrder,
+)
 from apps.predictive_analytics.ml_pipeline import PredictiveMaintenanceService
 from apps.production.models import ProductionOrder, ProductionRecord, ProductionTarget
 from apps.quality.models import DefectRecord, Product, ProductInspection
@@ -31,9 +39,30 @@ class Command(BaseCommand):
 
         self.stdout.write("Seeding factories, departments, lines, shifts...")
         factories_data = [
-            ("FAC-DET-01", "Detroit Automotive Assembly", "Detroit, MI", "United States", "Automotive", 2400),
-            ("FAC-AUS-02", "Austin Precision Electronics", "Austin, TX", "United States", "Industrial Electronics", 1800),
-            ("FAC-MUC-03", "Munich Powertrain Plant", "Munich, BY", "Germany", "Powertrain & Robotics", 2100),
+            (
+                "FAC-DET-01",
+                "Detroit Automotive Assembly",
+                "Detroit, MI",
+                "United States",
+                "Automotive",
+                2400,
+            ),
+            (
+                "FAC-AUS-02",
+                "Austin Precision Electronics",
+                "Austin, TX",
+                "United States",
+                "Industrial Electronics",
+                1800,
+            ),
+            (
+                "FAC-MUC-03",
+                "Munich Powertrain Plant",
+                "Munich, BY",
+                "Germany",
+                "Powertrain & Robotics",
+                2100,
+            ),
         ]
         factories = []
         for code, name, loc, country, ind, cap in factories_data:
@@ -51,13 +80,69 @@ class Command(BaseCommand):
 
         self.stdout.write("Seeding demo users and role assignments...")
         demo_users = [
-            ("admin@factoryiq.io", "superadmin", "Elena", "Vance", Role.SUPER_ADMIN, None, "VP of Manufacturing Operations"),
-            ("factory.mgr@factoryiq.io", "factory_mgr", "Marcus", "Chen", Role.FACTORY_MANAGER, factories[0], "Plant Director"),
-            ("prod.mgr@factoryiq.io", "prod_mgr", "Sarah", "Jenkins", Role.PRODUCTION_MANAGER, factories[0], "Production Manager"),
-            ("maint.eng@factoryiq.io", "maint_eng", "David", "Kowalski", Role.MAINTENANCE_ENGINEER, factories[0], "Lead Reliability Engineer"),
-            ("quality.insp@factoryiq.io", "quality_insp", "Priya", "Nair", Role.QUALITY_INSPECTOR, factories[0], "Senior QA Inspector"),
-            ("operator@factoryiq.io", "operator1", "Carlos", "Mendez", Role.MACHINE_OPERATOR, factories[0], "CNC Line Operator"),
-            ("analyst@factoryiq.io", "data_analyst", "Hannah", "Lindqvist", Role.DATA_ANALYST, None, "Industrial Data Scientist"),
+            (
+                "admin@factoryiq.io",
+                "superadmin",
+                "Elena",
+                "Vance",
+                Role.SUPER_ADMIN,
+                None,
+                "VP of Manufacturing Operations",
+            ),
+            (
+                "factory.mgr@factoryiq.io",
+                "factory_mgr",
+                "Marcus",
+                "Chen",
+                Role.FACTORY_MANAGER,
+                factories[0],
+                "Plant Director",
+            ),
+            (
+                "prod.mgr@factoryiq.io",
+                "prod_mgr",
+                "Sarah",
+                "Jenkins",
+                Role.PRODUCTION_MANAGER,
+                factories[0],
+                "Production Manager",
+            ),
+            (
+                "maint.eng@factoryiq.io",
+                "maint_eng",
+                "David",
+                "Kowalski",
+                Role.MAINTENANCE_ENGINEER,
+                factories[0],
+                "Lead Reliability Engineer",
+            ),
+            (
+                "quality.insp@factoryiq.io",
+                "quality_insp",
+                "Priya",
+                "Nair",
+                Role.QUALITY_INSPECTOR,
+                factories[0],
+                "Senior QA Inspector",
+            ),
+            (
+                "operator@factoryiq.io",
+                "operator1",
+                "Carlos",
+                "Mendez",
+                Role.MACHINE_OPERATOR,
+                factories[0],
+                "CNC Line Operator",
+            ),
+            (
+                "analyst@factoryiq.io",
+                "data_analyst",
+                "Hannah",
+                "Lindqvist",
+                Role.DATA_ANALYST,
+                None,
+                "Industrial Data Scientist",
+            ),
         ]
         users_map = {}
         for email, uname, fn, ln, role_code, scoped_factory, title in demo_users:
@@ -78,7 +163,11 @@ class Command(BaseCommand):
                 user.save()
             role = Role.objects.get(code=role_code)
             UserRoleAssignment.objects.get_or_create(
-                user=user, role=role, factory=scoped_factory, department=None, defaults={"is_active": True}
+                user=user,
+                role=role,
+                factory=scoped_factory,
+                department=None,
+                defaults={"is_active": True},
             )
             users_map[role_code] = user
 
@@ -95,11 +184,13 @@ class Command(BaseCommand):
                 )
                 departments.append(dept)
 
-            for l_idx, (l_code, l_name, cap_hr) in enumerate([
-                (f"L{idx+1}-A", f"{fac.code} Line Alpha", 75),
-                (f"L{idx+1}-B", f"{fac.code} Line Beta", 60),
-                (f"L{idx+1}-C", f"{fac.code} Line Gamma", 50),
-            ]):
+            for l_idx, (l_code, l_name, cap_hr) in enumerate(
+                [
+                    (f"L{idx+1}-A", f"{fac.code} Line Alpha", 75),
+                    (f"L{idx+1}-B", f"{fac.code} Line Beta", 60),
+                    (f"L{idx+1}-C", f"{fac.code} Line Gamma", 50),
+                ]
+            ):
                 line, _ = ProductionLine.objects.get_or_create(
                     factory=fac,
                     code=l_code,
@@ -118,14 +209,16 @@ class Command(BaseCommand):
                 ("SHIFT-3", "Night Shift", time(22, 0), time(6, 0)),
             ]:
                 sh, _ = Shift.objects.get_or_create(
-                    factory=fac, code=s_code, defaults={"name": s_name, "start_time": st, "end_time": et}
+                    factory=fac,
+                    code=s_code,
+                    defaults={"name": s_name, "start_time": st, "end_time": et},
                 )
                 shifts.append(sh)
 
         operators = []
         for i in range(1, 10):
             fac = factories[(i - 1) % len(factories)]
-            line = [l for l in lines if l.factory_id == fac.id][0]
+            line = [ln for ln in lines if ln.factory_id == fac.id][0]
             sh = [s for s in shifts if s.factory_id == fac.id][0]
             op, _ = Operator.objects.get_or_create(
                 employee_code=f"OP-{1000 + i}",
@@ -143,12 +236,18 @@ class Command(BaseCommand):
         self.stdout.write("Seeding industrial machines and sensors...")
         rng = random.Random(42)
         machines = []
-        categories = ["cnc_mill", "robotic_arm", "stamping_press", "injection_molder", "assembly_station"]
+        categories = [
+            "cnc_mill",
+            "robotic_arm",
+            "stamping_press",
+            "injection_molder",
+            "assembly_station",
+        ]
         manufacturers = ["Fanuc", "Siemens", "ABB Robotics", "Haas Automation", "KUKA"]
         statuses = ["running", "running", "running", "idle", "under_maintenance"]
         for i in range(1, 16):
             fac = factories[(i - 1) % len(factories)]
-            fac_lines = [l for l in lines if l.factory_id == fac.id]
+            fac_lines = [ln for ln in lines if ln.factory_id == fac.id]
             line = fac_lines[(i - 1) % len(fac_lines)]
             st = statuses[i % len(statuses)]
             temp = round(rng.uniform(42.0, 84.0), 1)
@@ -171,7 +270,8 @@ class Command(BaseCommand):
                     "vibration": vib,
                     "pressure": round(rng.uniform(5.5, 8.2), 2),
                     "energy_consumption_kwh": round(rng.uniform(400, 4200), 1),
-                    "last_maintenance_date": timezone.now().date() - timedelta(days=rng.randint(5, 60)),
+                    "last_maintenance_date": timezone.now().date()
+                    - timedelta(days=rng.randint(5, 60)),
                 },
             )
             machines.append(m)
@@ -224,7 +324,11 @@ class Command(BaseCommand):
             line = lines[(i - 1) % len(lines)]
             target_qty = rng.randint(400, 1200)
             prod_qty = int(target_qty * rng.uniform(0.45, 1.0))
-            st = "completed" if prod_qty >= target_qty else ("delayed" if i % 5 == 0 else "in_progress")
+            st = (
+                "completed"
+                if prod_qty >= target_qty
+                else ("delayed" if i % 5 == 0 else "in_progress")
+            )
             order, created = ProductionOrder.objects.get_or_create(
                 order_number=f"PO-2026-{1000 + i}",
                 defaults={
@@ -262,7 +366,11 @@ class Command(BaseCommand):
         for i in range(1, 7):
             p, _ = Product.objects.get_or_create(
                 sku=f"SKU-PH-{200 + i}",
-                defaults={"name": f"Precision Housing MK-{i}", "category": "Powertrain", "unit_price": 145.0 + i * 20},
+                defaults={
+                    "name": f"Precision Housing MK-{i}",
+                    "category": "Powertrain",
+                    "unit_price": 145.0 + i * 20,
+                },
             )
             products.append(p)
 
@@ -290,7 +398,14 @@ class Command(BaseCommand):
                     inspection=insp,
                     factory=fac,
                     product=prod,
-                    category=["dimensional", "surface", "material", "assembly", "electrical", "functional"][i % 6],
+                    category=[
+                        "dimensional",
+                        "surface",
+                        "material",
+                        "assembly",
+                        "electrical",
+                        "functional",
+                    ][i % 6],
                     severity=["minor", "major", "critical"][i % 3],
                     quantity=rejected,
                     description=f"Automated inspection variance detected on batch {insp.inspection_code}",
@@ -335,7 +450,9 @@ class Command(BaseCommand):
                     production_line=m.production_line,
                     machine=m,
                     downtime_type=["unplanned", "planned", "maintenance", "breakdown"][i % 4],
-                    root_cause_category=["mechanical", "electrical", "thermal", "scheduled_pm"][i % 4],
+                    root_cause_category=["mechanical", "electrical", "thermal", "scheduled_pm"][
+                        i % 4
+                    ],
                     start_time=st_t,
                     end_time=st_t + timedelta(minutes=rng.randint(25, 180)),
                     estimated_cost=round(rng.uniform(450, 3200), 2),
@@ -392,8 +509,12 @@ class Command(BaseCommand):
                     summary="Replaced filter and recalibrated spindle.",
                 )
 
-        self.stdout.write("Training XGBoost predictive maintenance model & running initial predictions...")
-        PredictiveMaintenanceService.train_models(algorithm="xgboost", trained_by=users_map[Role.DATA_ANALYST])
+        self.stdout.write(
+            "Training XGBoost predictive maintenance model & running initial predictions..."
+        )
+        PredictiveMaintenanceService.train_models(
+            algorithm="xgboost", trained_by=users_map[Role.DATA_ANALYST]
+        )
         for m in machines:
             if not m.predictions.exists():
                 PredictiveMaintenanceService.predict_machine(m)
@@ -402,7 +523,10 @@ class Command(BaseCommand):
 
         SystemConfiguration.objects.get_or_create(
             key="iot_simulator_enabled",
-            defaults={"value": {"enabled": True, "interval_seconds": 30}, "description": "Simulated IoT telemetry stream"},
+            defaults={
+                "value": {"enabled": True, "interval_seconds": 30},
+                "description": "Simulated IoT telemetry stream",
+            },
         )
         AuditService.log(
             actor=users_map[Role.SUPER_ADMIN],

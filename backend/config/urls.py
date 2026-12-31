@@ -1,4 +1,5 @@
 """Root URL configuration with API v1 versioning and OpenAPI schema."""
+
 from django.contrib import admin
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView

@@ -1,11 +1,14 @@
 """Views for authentication, profile, and user management."""
+
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
 from apps.authorization.permissions import HasRBACPermission
 from apps.authorization.services import AuditService
+
 from .models import LoginHistory, User, UserActivity
 from .serializers import (
     AdminUserCreateSerializer,
@@ -84,7 +87,9 @@ class ProfileView(APIView):
         serializer = UserUpdateSerializer(request.user, data=data, partial=True)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        AuthService.log_activity(request.user, "profile_updated", "accounts", "User", str(request.user.id))
+        AuthService.log_activity(
+            request.user, "profile_updated", "accounts", "User", str(request.user.id)
+        )
         return Response(UserSerializer(request.user).data)
 
 
@@ -109,7 +114,9 @@ class PasswordResetRequestView(APIView):
         serializer = PasswordResetRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         token = AuthService.request_password_reset(serializer.validated_data["email"])
-        payload = {"detail": "If an account exists for that email, a reset token has been generated."}
+        payload = {
+            "detail": "If an account exists for that email, a reset token has been generated."
+        }
         if token:
             # Included in dev/demo mode so automated workflows and demo users can verify reset flow
             payload["reset_token"] = str(token.token)
@@ -177,7 +184,15 @@ class UserManagementViewSet(viewsets.ModelViewSet):
     def toggle_active(self, request, pk=None):
         user = self.get_object()
         if user.id == request.user.id:
-            return Response({"error": {"code": "self_deactivate", "message": "Cannot deactivate your own account."}}, status=400)
+            return Response(
+                {
+                    "error": {
+                        "code": "self_deactivate",
+                        "message": "Cannot deactivate your own account.",
+                    }
+                },
+                status=400,
+            )
         user.is_active = not user.is_active
         user.save(update_fields=["is_active", "updated_at"])
         AuditService.log(

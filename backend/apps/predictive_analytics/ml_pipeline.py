@@ -1,7 +1,9 @@
 """Scikit-learn and XGBoost predictive maintenance training & inference pipeline."""
-from datetime import timedelta
+
 import logging
+from datetime import timedelta
 from pathlib import Path
+
 import joblib
 import numpy as np
 import pandas as pd
@@ -19,9 +21,11 @@ from sklearn.metrics import (
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from xgboost import XGBClassifier
+
 from apps.machines.models import Machine
 from apps.notifications.views import NotificationService
 from apps.sensors.models import SensorReading
+
 from .models import MLModelVersion, PredictiveMaintenanceResult
 
 logger = logging.getLogger("apps.predictive_analytics")
@@ -43,7 +47,9 @@ def _generate_training_dataframe(seed: int = 42, n_synthetic: int = 400) -> pd.D
 
     since = timezone.now() - timedelta(days=7)
     for machine in Machine.objects.all():
-        anomalies = SensorReading.objects.filter(machine=machine, is_anomaly=True, recorded_at__gte=since).count()
+        anomalies = SensorReading.objects.filter(
+            machine=machine, is_anomaly=True, recorded_at__gte=since
+        ).count()
         failed = 1 if machine.status == Machine.STATUS_BREAKDOWN else 0
         rul = max(50.0, 2000.0 - machine.operating_hours * 0.12 - anomalies * 45.0)
         rows.append(
@@ -112,7 +118,12 @@ class PredictiveMaintenanceService:
         y_rul = df["rul_hours"].values
 
         X_train, X_test, y_cls_train, y_cls_test, y_rul_train, y_rul_test = train_test_split(
-            X, y_cls, y_rul, test_size=0.25, random_state=42, stratify=y_cls if len(np.unique(y_cls)) > 1 else None
+            X,
+            y_cls,
+            y_rul,
+            test_size=0.25,
+            random_state=42,
+            stratify=y_cls if len(np.unique(y_cls)) > 1 else None,
         )
 
         scaler = StandardScaler()
@@ -133,7 +144,11 @@ class PredictiveMaintenanceService:
 
         clf.fit(X_train_scaled, y_cls_train)
         y_pred = clf.predict(X_test_scaled)
-        y_prob = clf.predict_proba(X_test_scaled)[:, 1] if hasattr(clf, "predict_proba") else y_pred.astype(float)
+        y_prob = (
+            clf.predict_proba(X_test_scaled)[:, 1]
+            if hasattr(clf, "predict_proba")
+            else y_pred.astype(float)
+        )
 
         rul_reg = RandomForestRegressor(n_estimators=100, max_depth=8, random_state=42)
         rul_reg.fit(X_train_scaled, y_rul_train)
@@ -149,11 +164,25 @@ class PredictiveMaintenanceService:
             auc = 0.5
         rmse = round(float(root_mean_squared_error(y_rul_test, rul_pred)), 2)
 
-        version_str = f"v{MLModelVersion.objects.filter(task_type='failure_prediction').count() + 1}.0.0"
-        artifact_file = PredictiveMaintenanceService._artifacts_dir() / f"pm_{algorithm}_{version_str}.joblib"
-        joblib.dump({"scaler": scaler, "classifier": clf, "rul_regressor": rul_reg, "features": FEATURE_COLUMNS}, artifact_file)
+        version_str = (
+            f"v{MLModelVersion.objects.filter(task_type='failure_prediction').count() + 1}.0.0"
+        )
+        artifact_file = (
+            PredictiveMaintenanceService._artifacts_dir() / f"pm_{algorithm}_{version_str}.joblib"
+        )
+        joblib.dump(
+            {
+                "scaler": scaler,
+                "classifier": clf,
+                "rul_regressor": rul_reg,
+                "features": FEATURE_COLUMNS,
+            },
+            artifact_file,
+        )
 
-        MLModelVersion.objects.filter(task_type="failure_prediction", is_active=True).update(is_active=False)
+        MLModelVersion.objects.filter(task_type="failure_prediction", is_active=True).update(
+            is_active=False
+        )
 
         model_ver = MLModelVersion.objects.create(
             name=f"Equipment Failure & RUL ({algorithm.upper()})",
@@ -177,7 +206,9 @@ class PredictiveMaintenanceService:
 
     @staticmethod
     def _get_or_train_active_model() -> tuple[MLModelVersion, dict]:
-        model_ver = MLModelVersion.objects.filter(task_type="failure_prediction", is_active=True).first()
+        model_ver = MLModelVersion.objects.filter(
+            task_type="failure_prediction", is_active=True
+        ).first()
         if not model_ver or not Path(model_ver.artifact_path).exists():
             model_ver = PredictiveMaintenanceService.train_models(algorithm="xgboost")
         bundle = joblib.load(model_ver.artifact_path)
@@ -187,17 +218,21 @@ class PredictiveMaintenanceService:
     def predict_machine(machine: Machine) -> PredictiveMaintenanceResult:
         model_ver, bundle = PredictiveMaintenanceService._get_or_train_active_model()
         since = timezone.now() - timedelta(days=7)
-        anomalies = SensorReading.objects.filter(machine=machine, is_anomaly=True, recorded_at__gte=since).count()
+        anomalies = SensorReading.objects.filter(
+            machine=machine, is_anomaly=True, recorded_at__gte=since
+        ).count()
 
         features = np.array(
-            [[
-                float(machine.temperature),
-                float(machine.vibration),
-                float(machine.pressure),
-                float(machine.operating_hours),
-                float(machine.energy_consumption_kwh),
-                float(anomalies),
-            ]]
+            [
+                [
+                    float(machine.temperature),
+                    float(machine.vibration),
+                    float(machine.pressure),
+                    float(machine.operating_hours),
+                    float(machine.energy_consumption_kwh),
+                    float(anomalies),
+                ]
+            ]
         )
         X_scaled = bundle["scaler"].transform(features)
         prob = float(bundle["classifier"].predict_proba(X_scaled)[0, 1])

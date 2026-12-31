@@ -1,6 +1,8 @@
 """URL routes for quality control."""
+
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
+
 from .views import DefectRecordViewSet, ProductInspectionViewSet, ProductViewSet, QualitySummaryView
 
 router = DefaultRouter()

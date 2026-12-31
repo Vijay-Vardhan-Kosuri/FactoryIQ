@@ -1,7 +1,9 @@
 """Product, ProductInspection, DefectRecord, and QualityReport models."""
+
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
+
 from apps.core.models import SoftDeleteModel, TimeStampedModel
 
 
@@ -34,20 +36,36 @@ class ProductInspection(TimeStampedModel):
     inspection_code = models.CharField(max_length=50, unique=True, db_index=True)
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="inspections")
     production_order = models.ForeignKey(
-        "production.ProductionOrder", on_delete=models.SET_NULL, null=True, blank=True, related_name="inspections"
+        "production.ProductionOrder",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="inspections",
     )
-    factory = models.ForeignKey("factories.Factory", on_delete=models.CASCADE, related_name="inspections")
+    factory = models.ForeignKey(
+        "factories.Factory", on_delete=models.CASCADE, related_name="inspections"
+    )
     production_line = models.ForeignKey(
-        "factories.ProductionLine", on_delete=models.SET_NULL, null=True, blank=True, related_name="inspections"
+        "factories.ProductionLine",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="inspections",
     )
     inspector = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="inspections"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="inspections",
     )
     inspected_units = models.PositiveIntegerField()
     accepted_units = models.PositiveIntegerField()
     rejected_units = models.PositiveIntegerField(default=0)
     rework_units = models.PositiveIntegerField(default=0)
-    approval_status = models.CharField(max_length=20, choices=APPROVAL_CHOICES, default="pending", db_index=True)
+    approval_status = models.CharField(
+        max_length=20, choices=APPROVAL_CHOICES, default="pending", db_index=True
+    )
     scheduled_at = models.DateTimeField(default=timezone.now)
     completed_at = models.DateTimeField(null=True, blank=True)
     notes = models.TextField(blank=True)
@@ -83,8 +101,12 @@ class DefectRecord(TimeStampedModel):
     ]
     SEVERITY_CHOICES = [("minor", "Minor"), ("major", "Major"), ("critical", "Critical")]
 
-    inspection = models.ForeignKey(ProductInspection, on_delete=models.CASCADE, related_name="defects")
-    factory = models.ForeignKey("factories.Factory", on_delete=models.CASCADE, related_name="defects")
+    inspection = models.ForeignKey(
+        ProductInspection, on_delete=models.CASCADE, related_name="defects"
+    )
+    factory = models.ForeignKey(
+        "factories.Factory", on_delete=models.CASCADE, related_name="defects"
+    )
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="defects")
     category = models.CharField(max_length=30, choices=CATEGORY_CHOICES, db_index=True)
     severity = models.CharField(max_length=20, choices=SEVERITY_CHOICES, default="minor")
@@ -102,14 +124,18 @@ class QualityReport(TimeStampedModel):
     """Periodic quality summary snapshot."""
 
     title = models.CharField(max_length=160)
-    factory = models.ForeignKey("factories.Factory", on_delete=models.SET_NULL, null=True, blank=True)
+    factory = models.ForeignKey(
+        "factories.Factory", on_delete=models.SET_NULL, null=True, blank=True
+    )
     report_date = models.DateField(default=timezone.localdate)
     total_inspected = models.PositiveIntegerField(default=0)
     total_accepted = models.PositiveIntegerField(default=0)
     total_rejected = models.PositiveIntegerField(default=0)
     defect_rate_pct = models.FloatField(default=0.0)
     first_pass_yield_pct = models.FloatField(default=0.0)
-    generated_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
+    generated_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True
+    )
     summary = models.TextField(blank=True)
 
     class Meta:

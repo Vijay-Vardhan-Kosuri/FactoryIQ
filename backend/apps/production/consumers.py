@@ -1,4 +1,5 @@
 """WebSocket consumer for real-time production monitoring."""
+
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
 
 

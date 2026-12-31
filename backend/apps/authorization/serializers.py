@@ -1,5 +1,7 @@
 """Serializers for RBAC, AuditLogs, and SystemConfiguration."""
+
 from rest_framework import serializers
+
 from .models import AuditLog, Permission, Role, SystemConfiguration, UserRoleAssignment
 
 
@@ -17,7 +19,15 @@ class RoleSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Role
-        fields = ["id", "code", "name", "description", "is_system_role", "permissions", "permission_codes"]
+        fields = [
+            "id",
+            "code",
+            "name",
+            "description",
+            "is_system_role",
+            "permissions",
+            "permission_codes",
+        ]
 
     def update(self, instance, validated_data):
         codes = validated_data.pop("permission_codes", None)
@@ -37,8 +47,17 @@ class UserRoleAssignmentSerializer(serializers.ModelSerializer):
     class Meta:
         model = UserRoleAssignment
         fields = [
-            "id", "user", "user_email", "role", "role_code", "role_name",
-            "factory", "factory_name", "department", "is_active", "created_at",
+            "id",
+            "user",
+            "user_email",
+            "role",
+            "role_code",
+            "role_name",
+            "factory",
+            "factory_name",
+            "department",
+            "is_active",
+            "created_at",
         ]
 
 
@@ -47,7 +66,18 @@ class AuditLogSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = AuditLog
-        fields = ["id", "actor", "actor_email", "action", "module", "target_type", "target_id", "details", "ip_address", "created_at"]
+        fields = [
+            "id",
+            "actor",
+            "actor_email",
+            "action",
+            "module",
+            "target_type",
+            "target_id",
+            "details",
+            "ip_address",
+            "created_at",
+        ]
 
 
 class SystemConfigurationSerializer(serializers.ModelSerializer):

@@ -1,13 +1,17 @@
 """Production monitoring business logic and WebSocket broadcasting."""
-from datetime import timedelta
+
 import logging
+from datetime import timedelta
+
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
 from django.db import transaction
 from django.db.models import Sum
 from django.db.models.functions import TruncHour
 from django.utils import timezone
+
 from apps.core.exceptions import ServiceError
+
 from .models import ProductionOrder, ProductionRecord, ProductionTarget
 
 logger = logging.getLogger("apps.production")
@@ -31,9 +35,15 @@ class ProductionService:
         if quantity_produced < 0 or quantity_defective < 0:
             raise ServiceError("Production quantities cannot be negative.", "invalid_quantity", 400)
         if quantity_defective > quantity_produced:
-            raise ServiceError("Defective quantity cannot exceed total produced quantity.", "invalid_defect_qty", 400)
+            raise ServiceError(
+                "Defective quantity cannot exceed total produced quantity.",
+                "invalid_defect_qty",
+                400,
+            )
         if production_order.status == ProductionOrder.STATUS_CANCELLED:
-            raise ServiceError("Cannot record output for a cancelled production order.", "order_cancelled", 400)
+            raise ServiceError(
+                "Cannot record output for a cancelled production order.", "order_cancelled", 400
+            )
 
         record = ProductionRecord.objects.create(
             production_order=production_order,
@@ -116,7 +126,10 @@ class ProductionService:
             defective=Sum("quantity_defective"),
             wip=Sum("wip_units"),
         )
-        target_today = targets_qs.filter(target_date=today).aggregate(total=Sum("target_units")).get("total") or 0
+        target_today = (
+            targets_qs.filter(target_date=today).aggregate(total=Sum("target_units")).get("total")
+            or 0
+        )
 
         hourly = (
             records_qs.filter(recorded_at__gte=last_24h)
@@ -133,7 +146,9 @@ class ProductionService:
         )
 
         produced_today = today_agg.get("produced") or 0
-        target_achievement = round((produced_today / target_today) * 100.0, 2) if target_today > 0 else 0.0
+        target_achievement = (
+            round((produced_today / target_today) * 100.0, 2) if target_today > 0 else 0.0
+        )
 
         return {
             "produced_today": produced_today,

@@ -1,5 +1,7 @@
 """Serializers for accounts and authentication."""
+
 from rest_framework import serializers
+
 from .models import LoginHistory, User, UserActivity
 
 
@@ -54,7 +56,11 @@ class UserSerializer(serializers.ModelSerializer):
         if obj.is_superuser:
             return ["*"]
         perms = set()
-        for a in obj.role_assignments.select_related("role").prefetch_related("role__permissions").filter(is_active=True):
+        for a in (
+            obj.role_assignments.select_related("role")
+            .prefetch_related("role__permissions")
+            .filter(is_active=True)
+        ):
             for perm in a.role.permissions.all():
                 perms.add(perm.code)
         return sorted(perms)
@@ -135,7 +141,17 @@ class LoginHistorySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = LoginHistory
-        fields = ["id", "user", "user_email", "email_attempted", "ip_address", "user_agent", "success", "failure_reason", "created_at"]
+        fields = [
+            "id",
+            "user",
+            "user_email",
+            "email_attempted",
+            "ip_address",
+            "user_agent",
+            "success",
+            "failure_reason",
+            "created_at",
+        ]
 
 
 class UserActivitySerializer(serializers.ModelSerializer):
@@ -143,4 +159,15 @@ class UserActivitySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = UserActivity
-        fields = ["id", "user", "user_email", "action", "module", "resource_type", "resource_id", "details", "ip_address", "created_at"]
+        fields = [
+            "id",
+            "user",
+            "user_email",
+            "action",
+            "module",
+            "resource_type",
+            "resource_id",
+            "details",
+            "ip_address",
+            "created_at",
+        ]

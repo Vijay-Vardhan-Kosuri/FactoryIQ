@@ -1,4 +1,5 @@
 """Structured request logging middleware."""
+
 import logging
 import time
 

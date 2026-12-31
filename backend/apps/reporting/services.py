@@ -1,13 +1,16 @@
 """Executive Dashboard aggregation and CSV/Excel/PDF report generation service."""
+
 import csv
-from datetime import timedelta
 import io
-from django.db.models import Avg, Count, Sum
+from datetime import timedelta
+
+from django.db.models import Sum
 from django.http import HttpResponse
 from django.utils import timezone
 from openpyxl import Workbook
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
+
 from apps.authorization.models import AuditLog
 from apps.cost_analysis.models import EnergyConsumption, ProductionCost
 from apps.downtime.models import DowntimeRecord
@@ -26,7 +29,9 @@ class ExecutiveDashboardService:
     PERIOD_DAYS = {"daily": 1, "weekly": 7, "monthly": 30, "yearly": 365}
 
     @staticmethod
-    def get_dashboard_data(factory_ids=None, period: str = "monthly", factory_id=None, line_id=None) -> dict:
+    def get_dashboard_data(
+        factory_ids=None, period: str = "monthly", factory_id=None, line_id=None
+    ) -> dict:
         days = ExecutiveDashboardService.PERIOD_DAYS.get(period, 30)
         since = timezone.now() - timedelta(days=days)
         since_date = since.date()
@@ -92,11 +97,17 @@ class ExecutiveDashboardService:
         )
         total_produced = prod_rec_qs.aggregate(total=Sum("quantity_produced")).get("total") or 0
         total_target = target_qs.aggregate(total=Sum("target_units")).get("total") or 0
-        target_achievement = round((total_produced / total_target) * 100.0, 2) if total_target > 0 else 0.0
+        target_achievement = (
+            round((total_produced / total_target) * 100.0, 2) if total_target > 0 else 0.0
+        )
 
-        downtime_hours = round((downtime_qs.aggregate(total=Sum("duration_minutes")).get("total") or 0.0) / 60.0, 2)
+        downtime_hours = round(
+            (downtime_qs.aggregate(total=Sum("duration_minutes")).get("total") or 0.0) / 60.0, 2
+        )
 
-        insp_agg = insp_qs.aggregate(inspected=Sum("inspected_units"), rejected=Sum("rejected_units"))
+        insp_agg = insp_qs.aggregate(
+            inspected=Sum("inspected_units"), rejected=Sum("rejected_units")
+        )
         inspected = insp_agg.get("inspected") or 0
         rejected = insp_agg.get("rejected") or 0
         defect_rate = round((rejected / inspected) * 100.0, 2) if inspected > 0 else 0.0
@@ -110,10 +121,17 @@ class ExecutiveDashboardService:
         )
 
         utilization_pct = round((operational_machines / max(total_machines, 1)) * 100.0, 2)
-        availability = max(0.0, min(100.0, 100.0 - (downtime_hours / max(days * max(total_machines, 1) * 8, 1)) * 100.0))
+        availability = max(
+            0.0,
+            min(
+                100.0, 100.0 - (downtime_hours / max(days * max(total_machines, 1) * 8, 1)) * 100.0
+            ),
+        )
         quality_factor = max(0.0, 100.0 - defect_rate)
         perf_factor = min(100.0, target_achievement if target_achievement > 0 else 88.0)
-        oee_pct = round((availability / 100.0) * (perf_factor / 100.0) * (quality_factor / 100.0) * 100.0, 2)
+        oee_pct = round(
+            (availability / 100.0) * (perf_factor / 100.0) * (quality_factor / 100.0) * 100.0, 2
+        )
 
         production_by_factory = list(
             prod_rec_qs.values("factory__name")
@@ -148,7 +166,9 @@ class ExecutiveDashboardService:
         return {
             "kpis": {
                 "total_factories": fac_qs.count(),
-                "active_production_lines": line_qs.filter(status=ProductionLine.STATUS_ACTIVE).count(),
+                "active_production_lines": line_qs.filter(
+                    status=ProductionLine.STATUS_ACTIVE
+                ).count(),
                 "total_machines": total_machines,
                 "operational_machines": operational_machines,
                 "machines_under_maintenance": maintenance_machines,
@@ -193,7 +213,9 @@ class ReportExportService:
     }
 
     @staticmethod
-    def build_dataset(report_type: str, factory_ids=None, factory_id=None) -> tuple[list[str], list[list]]:
+    def build_dataset(
+        report_type: str, factory_ids=None, factory_id=None
+    ) -> tuple[list[str], list[list]]:
         def _scope(qs, field="factory_id"):
             if factory_ids is not None:
                 qs = qs.filter(**{f"{field}__in": factory_ids})
@@ -203,58 +225,199 @@ class ReportExportService:
 
         if report_type == "production_performance":
             qs = _scope(ProductionOrder.objects.select_related("factory", "production_line"))
-            headers = ["Order Number", "Product", "Factory", "Line", "Target Qty", "Produced Qty", "Completion %", "Status"]
+            headers = [
+                "Order Number",
+                "Product",
+                "Factory",
+                "Line",
+                "Target Qty",
+                "Produced Qty",
+                "Completion %",
+                "Status",
+            ]
             rows = [
-                [o.order_number, o.product_name, o.factory.name, o.production_line.name, o.target_quantity, o.produced_quantity, o.completion_percentage, o.status]
+                [
+                    o.order_number,
+                    o.product_name,
+                    o.factory.name,
+                    o.production_line.name,
+                    o.target_quantity,
+                    o.produced_quantity,
+                    o.completion_percentage,
+                    o.status,
+                ]
                 for o in qs[:200]
             ]
         elif report_type == "machine_utilization":
             qs = _scope(Machine.objects.select_related("factory", "production_line"))
-            headers = ["Machine Code", "Name", "Category", "Factory", "Status", "Operating Hours", "Temp (C)", "Vibration (mm/s)", "Energy (kWh)"]
+            headers = [
+                "Machine Code",
+                "Name",
+                "Category",
+                "Factory",
+                "Status",
+                "Operating Hours",
+                "Temp (C)",
+                "Vibration (mm/s)",
+                "Energy (kWh)",
+            ]
             rows = [
-                [m.machine_code, m.name, m.category, m.factory.name, m.status, m.operating_hours, m.temperature, m.vibration, m.energy_consumption_kwh]
+                [
+                    m.machine_code,
+                    m.name,
+                    m.category,
+                    m.factory.name,
+                    m.status,
+                    m.operating_hours,
+                    m.temperature,
+                    m.vibration,
+                    m.energy_consumption_kwh,
+                ]
                 for m in qs[:200]
             ]
         elif report_type == "equipment_failures":
             qs = _scope(FailureRecord.objects.select_related("machine", "factory"))
-            headers = ["Failure Code", "Machine", "Factory", "Severity", "Component", "Repair Cost", "Occurred At"]
+            headers = [
+                "Failure Code",
+                "Machine",
+                "Factory",
+                "Severity",
+                "Component",
+                "Repair Cost",
+                "Occurred At",
+            ]
             rows = [
-                [f.failure_code, f.machine.machine_code, f.factory.name, f.severity, f.component, float(f.repair_cost), f.occurred_at.strftime("%Y-%m-%d %H:%M")]
+                [
+                    f.failure_code,
+                    f.machine.machine_code,
+                    f.factory.name,
+                    f.severity,
+                    f.component,
+                    float(f.repair_cost),
+                    f.occurred_at.strftime("%Y-%m-%d %H:%M"),
+                ]
                 for f in qs[:200]
             ]
         elif report_type == "predictive_maintenance":
-            qs = _scope(PredictiveMaintenanceResult.objects.select_related("machine", "machine__factory"), field="machine__factory_id")
-            headers = ["Machine", "Factory", "Health Score", "Failure Prob %", "Risk Level", "Est RUL (h)", "Priority", "Predicted At"]
+            qs = _scope(
+                PredictiveMaintenanceResult.objects.select_related("machine", "machine__factory"),
+                field="machine__factory_id",
+            )
+            headers = [
+                "Machine",
+                "Factory",
+                "Health Score",
+                "Failure Prob %",
+                "Risk Level",
+                "Est RUL (h)",
+                "Priority",
+                "Predicted At",
+            ]
             rows = [
-                [p.machine.machine_code, p.machine.factory.name, p.health_score, p.failure_probability, p.risk_level, p.estimated_rul_hours, p.recommended_priority, p.predicted_at.strftime("%Y-%m-%d %H:%M")]
+                [
+                    p.machine.machine_code,
+                    p.machine.factory.name,
+                    p.health_score,
+                    p.failure_probability,
+                    p.risk_level,
+                    p.estimated_rul_hours,
+                    p.recommended_priority,
+                    p.predicted_at.strftime("%Y-%m-%d %H:%M"),
+                ]
                 for p in qs[:200]
             ]
         elif report_type == "downtime_analysis":
             qs = _scope(DowntimeRecord.objects.select_related("machine", "factory"))
-            headers = ["Machine", "Factory", "Type", "Root Cause", "Duration (min)", "Est Cost", "Start Time"]
+            headers = [
+                "Machine",
+                "Factory",
+                "Type",
+                "Root Cause",
+                "Duration (min)",
+                "Est Cost",
+                "Start Time",
+            ]
             rows = [
-                [d.machine.machine_code, d.factory.name, d.downtime_type, d.root_cause_category, d.duration_minutes, float(d.estimated_cost), d.start_time.strftime("%Y-%m-%d %H:%M")]
+                [
+                    d.machine.machine_code,
+                    d.factory.name,
+                    d.downtime_type,
+                    d.root_cause_category,
+                    d.duration_minutes,
+                    float(d.estimated_cost),
+                    d.start_time.strftime("%Y-%m-%d %H:%M"),
+                ]
                 for d in qs[:200]
             ]
         elif report_type == "production_costs":
             qs = _scope(ProductionCost.objects.select_related("factory"))
-            headers = ["Date", "Factory", "Units", "Actual Cost", "Estimated Cost", "Cost/Unit", "Variance"]
+            headers = [
+                "Date",
+                "Factory",
+                "Units",
+                "Actual Cost",
+                "Estimated Cost",
+                "Cost/Unit",
+                "Variance",
+            ]
             rows = [
-                [str(c.period_date), c.factory.name, c.units_produced, c.actual_total_cost, float(c.estimated_total_cost), c.cost_per_unit, c.cost_variance]
+                [
+                    str(c.period_date),
+                    c.factory.name,
+                    c.units_produced,
+                    c.actual_total_cost,
+                    float(c.estimated_total_cost),
+                    c.cost_per_unit,
+                    c.cost_variance,
+                ]
                 for c in qs[:200]
             ]
         elif report_type == "quality_performance":
             qs = _scope(ProductInspection.objects.select_related("product", "factory"))
-            headers = ["Inspection Code", "Product", "Factory", "Inspected", "Accepted", "Rejected", "Defect %", "Approval"]
+            headers = [
+                "Inspection Code",
+                "Product",
+                "Factory",
+                "Inspected",
+                "Accepted",
+                "Rejected",
+                "Defect %",
+                "Approval",
+            ]
             rows = [
-                [i.inspection_code, i.product.name, i.factory.name, i.inspected_units, i.accepted_units, i.rejected_units, i.defect_rate_pct, i.approval_status]
+                [
+                    i.inspection_code,
+                    i.product.name,
+                    i.factory.name,
+                    i.inspected_units,
+                    i.accepted_units,
+                    i.rejected_units,
+                    i.defect_rate_pct,
+                    i.approval_status,
+                ]
                 for i in qs[:200]
             ]
         elif report_type == "energy_consumption":
             qs = _scope(EnergyConsumption.objects.select_related("machine", "factory"))
-            headers = ["Date", "Machine", "Factory", "kWh Consumed", "Peak kW", "Cost/kWh", "Total Energy Cost"]
+            headers = [
+                "Date",
+                "Machine",
+                "Factory",
+                "kWh Consumed",
+                "Peak kW",
+                "Cost/kWh",
+                "Total Energy Cost",
+            ]
             rows = [
-                [str(e.recorded_date), e.machine.machine_code, e.factory.name, e.kwh_consumed, e.peak_demand_kw, e.cost_per_kwh, float(e.total_energy_cost)]
+                [
+                    str(e.recorded_date),
+                    e.machine.machine_code,
+                    e.factory.name,
+                    e.kwh_consumed,
+                    e.peak_demand_kw,
+                    e.cost_per_kwh,
+                    float(e.total_energy_cost),
+                ]
                 for e in qs[:200]
             ]
         else:
@@ -263,7 +426,15 @@ class ReportExportService:
                 qs = qs.filter(id__in=factory_ids)
             headers = ["Code", "Name", "Location", "Country", "Capacity/Day", "Lines", "Machines"]
             rows = [
-                [f.code, f.name, f.location, f.country, f.capacity_units_per_day, f.production_lines.count(), f.machines.count()]
+                [
+                    f.code,
+                    f.name,
+                    f.location,
+                    f.country,
+                    f.capacity_units_per_day,
+                    f.production_lines.count(),
+                    f.machines.count(),
+                ]
                 for f in qs
             ]
 
@@ -301,7 +472,9 @@ class ReportExportService:
         buffer = io.BytesIO()
         p = canvas.Canvas(buffer, pagesize=letter)
         width, height = letter
-        title = ReportExportService.REPORT_TYPES.get(report_type, report_type.replace("_", " ").title())
+        title = ReportExportService.REPORT_TYPES.get(
+            report_type, report_type.replace("_", " ").title()
+        )
         p.setFont("Helvetica-Bold", 14)
         p.drawString(40, height - 45, f"Manufacturing Analytics Report: {title}")
         p.setFont("Helvetica", 9)

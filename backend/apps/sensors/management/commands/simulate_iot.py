@@ -1,6 +1,9 @@
 """Management command to run continuous or batch IoT sensor simulation."""
+
 import time
+
 from django.core.management.base import BaseCommand
+
 from apps.sensors.services import SensorIngestionService
 
 
@@ -8,7 +11,9 @@ class Command(BaseCommand):
     help = "Simulates realistic industrial IoT sensor readings for development and demos."
 
     def add_arguments(self, parser):
-        parser.add_argument("--batches", type=int, default=1, help="Number of simulation batches (0 for infinite)")
+        parser.add_argument(
+            "--batches", type=int, default=1, help="Number of simulation batches (0 for infinite)"
+        )
         parser.add_argument("--interval", type=float, default=5.0, help="Seconds between batches")
 
     def handle(self, *args, **options):

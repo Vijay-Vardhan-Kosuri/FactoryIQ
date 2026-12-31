@@ -1,6 +1,8 @@
 """MachineSensor and SensorReading models."""
+
 from django.db import models
 from django.utils import timezone
+
 from apps.core.models import SoftDeleteModel, TimeStampedModel
 
 
@@ -27,12 +29,18 @@ class MachineSensor(SoftDeleteModel):
     sensor_code = models.CharField(max_length=60, unique=True, db_index=True)
     name = models.CharField(max_length=150)
     sensor_type = models.CharField(max_length=30, choices=TYPE_CHOICES, db_index=True)
-    machine = models.ForeignKey("machines.Machine", on_delete=models.CASCADE, related_name="sensors")
-    factory = models.ForeignKey("factories.Factory", on_delete=models.CASCADE, related_name="sensors")
+    machine = models.ForeignKey(
+        "machines.Machine", on_delete=models.CASCADE, related_name="sensors"
+    )
+    factory = models.ForeignKey(
+        "factories.Factory", on_delete=models.CASCADE, related_name="sensors"
+    )
     unit = models.CharField(max_length=24, default="°C")
     min_threshold = models.FloatField(default=0.0)
     max_threshold = models.FloatField(default=100.0)
-    connectivity_status = models.CharField(max_length=20, choices=CONN_CHOICES, default="online", db_index=True)
+    connectivity_status = models.CharField(
+        max_length=20, choices=CONN_CHOICES, default="online", db_index=True
+    )
     mqtt_topic = models.CharField(max_length=200, blank=True)
     last_reading_at = models.DateTimeField(null=True, blank=True)
     is_simulated = models.BooleanField(default=True)
@@ -48,7 +56,9 @@ class SensorReading(TimeStampedModel):
     SOURCE_CHOICES = [("mqtt", "MQTT"), ("rest", "REST API"), ("simulator", "IoT Simulator")]
 
     sensor = models.ForeignKey(MachineSensor, on_delete=models.CASCADE, related_name="readings")
-    machine = models.ForeignKey("machines.Machine", on_delete=models.CASCADE, related_name="sensor_readings")
+    machine = models.ForeignKey(
+        "machines.Machine", on_delete=models.CASCADE, related_name="sensor_readings"
+    )
     value = models.FloatField()
     unit = models.CharField(max_length=24)
     is_anomaly = models.BooleanField(default=False, db_index=True)

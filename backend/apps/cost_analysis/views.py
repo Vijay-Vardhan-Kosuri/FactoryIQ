@@ -1,12 +1,20 @@
 """Cost analysis serializers, views, and URLs."""
+
 from datetime import timedelta
+
 from django.db.models import Sum
 from django.utils import timezone
 from rest_framework import serializers, viewsets
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from apps.authorization.permissions import FactoryScopeMixin, HasRBACPermission, get_accessible_factory_ids
+
+from apps.authorization.permissions import (
+    FactoryScopeMixin,
+    HasRBACPermission,
+    get_accessible_factory_ids,
+)
+
 from .models import EnergyConsumption, ProductionCost
 
 
@@ -20,11 +28,26 @@ class ProductionCostSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProductionCost
         fields = [
-            "id", "factory", "factory_name", "production_line", "line_name",
-            "production_order", "period_date", "raw_material_cost", "labor_cost",
-            "electricity_cost", "machine_operating_cost", "maintenance_cost",
-            "overhead_cost", "estimated_total_cost", "units_produced",
-            "actual_total_cost", "cost_per_unit", "cost_variance", "notes", "created_at",
+            "id",
+            "factory",
+            "factory_name",
+            "production_line",
+            "line_name",
+            "production_order",
+            "period_date",
+            "raw_material_cost",
+            "labor_cost",
+            "electricity_cost",
+            "machine_operating_cost",
+            "maintenance_cost",
+            "overhead_cost",
+            "estimated_total_cost",
+            "units_produced",
+            "actual_total_cost",
+            "cost_per_unit",
+            "cost_variance",
+            "notes",
+            "created_at",
         ]
 
 
@@ -35,8 +58,15 @@ class EnergyConsumptionSerializer(serializers.ModelSerializer):
     class Meta:
         model = EnergyConsumption
         fields = [
-            "id", "factory", "factory_name", "machine", "machine_code",
-            "recorded_date", "kwh_consumed", "peak_demand_kw", "cost_per_kwh",
+            "id",
+            "factory",
+            "factory_name",
+            "machine",
+            "machine_code",
+            "recorded_date",
+            "kwh_consumed",
+            "peak_demand_kw",
+            "cost_per_kwh",
             "total_energy_cost",
         ]
         read_only_fields = ["total_energy_cost"]
@@ -114,8 +144,12 @@ class CostSummaryView(APIView):
             fname = r.factory.name
             if fname not in by_factory_map:
                 by_factory_map[fname] = {"factory": fname, "actual": 0.0, "estimated": 0.0}
-            by_factory_map[fname]["actual"] = round(by_factory_map[fname]["actual"] + r.actual_total_cost, 2)
-            by_factory_map[fname]["estimated"] = round(by_factory_map[fname]["estimated"] + float(r.estimated_total_cost), 2)
+            by_factory_map[fname]["actual"] = round(
+                by_factory_map[fname]["actual"] + r.actual_total_cost, 2
+            )
+            by_factory_map[fname]["estimated"] = round(
+                by_factory_map[fname]["estimated"] + float(r.estimated_total_cost), 2
+            )
 
         energy_qs = EnergyConsumption.objects.filter(recorded_date__gte=since)
         if factory_ids is not None:

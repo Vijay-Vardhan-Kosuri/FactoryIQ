@@ -1,18 +1,31 @@
 """Views for production orders, targets, records, and live monitoring."""
+
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from apps.authorization.permissions import FactoryScopeMixin, HasRBACPermission, get_accessible_factory_ids
+
+from apps.authorization.permissions import (
+    FactoryScopeMixin,
+    HasRBACPermission,
+    get_accessible_factory_ids,
+)
 from apps.authorization.services import AuditService
+
 from .models import ProductionOrder, ProductionRecord, ProductionTarget
-from .serializers import ProductionOrderSerializer, ProductionRecordSerializer, ProductionTargetSerializer
+from .serializers import (
+    ProductionOrderSerializer,
+    ProductionRecordSerializer,
+    ProductionTargetSerializer,
+)
 from .services import ProductionService
 
 
 class ProductionOrderViewSet(FactoryScopeMixin, viewsets.ModelViewSet):
-    queryset = ProductionOrder.objects.select_related("factory", "production_line", "assigned_operator").all()
+    queryset = ProductionOrder.objects.select_related(
+        "factory", "production_line", "assigned_operator"
+    ).all()
     serializer_class = ProductionOrderSerializer
     permission_classes = [IsAuthenticated, HasRBACPermission]
     permission_map = {
@@ -32,18 +45,32 @@ class ProductionOrderViewSet(FactoryScopeMixin, viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         obj = serializer.save(created_by=self.request.user)
-        AuditService.log(self.request.user, "production_order_created", "production", "ProductionOrder", str(obj.id))
+        AuditService.log(
+            self.request.user,
+            "production_order_created",
+            "production",
+            "ProductionOrder",
+            str(obj.id),
+        )
 
     @action(detail=True, methods=["post"], url_path="update-status")
     def update_status(self, request, pk=None):
         order = self.get_object()
         new_status = request.data.get("status")
         if new_status not in {c[0] for c in ProductionOrder.STATUS_CHOICES}:
-            return Response({"error": {"code": "invalid_status", "message": "Invalid order status."}}, status=400)
+            return Response(
+                {"error": {"code": "invalid_status", "message": "Invalid order status."}},
+                status=400,
+            )
         order.status = new_status
         order.save(update_fields=["status", "updated_at"])
         ProductionService.broadcast_production_event(
-            {"event": "order_status_changed", "order_id": str(order.id), "order_number": order.order_number, "status": new_status}
+            {
+                "event": "order_status_changed",
+                "order_id": str(order.id),
+                "order_number": order.order_number,
+                "status": new_status,
+            }
         )
         return Response(ProductionOrderSerializer(order).data)
 
@@ -67,7 +94,9 @@ class ProductionTargetViewSet(FactoryScopeMixin, viewsets.ModelViewSet):
 
 
 class ProductionRecordViewSet(FactoryScopeMixin, viewsets.ModelViewSet):
-    queryset = ProductionRecord.objects.select_related("production_order", "factory", "production_line", "shift", "operator").all()
+    queryset = ProductionRecord.objects.select_related(
+        "production_order", "factory", "production_line", "shift", "operator"
+    ).all()
     serializer_class = ProductionRecordSerializer
     permission_classes = [IsAuthenticated, HasRBACPermission]
     permission_map = {

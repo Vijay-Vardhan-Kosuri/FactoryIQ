@@ -1,5 +1,7 @@
 """Serializers for factories, departments, production lines, shifts, and operators."""
+
 from rest_framework import serializers
+
 from .models import Department, Factory, Operator, ProductionLine, Shift
 
 
@@ -11,9 +13,21 @@ class FactorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Factory
         fields = [
-            "id", "code", "name", "location", "country", "timezone_name",
-            "industry_type", "capacity_units_per_day", "is_active", "manager",
-            "manager_email", "line_count", "machine_count", "created_at", "updated_at",
+            "id",
+            "code",
+            "name",
+            "location",
+            "country",
+            "timezone_name",
+            "industry_type",
+            "capacity_units_per_day",
+            "is_active",
+            "manager",
+            "manager_email",
+            "line_count",
+            "machine_count",
+            "created_at",
+            "updated_at",
         ]
 
 
@@ -22,7 +36,16 @@ class DepartmentSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Department
-        fields = ["id", "factory", "factory_name", "code", "name", "description", "head", "created_at"]
+        fields = [
+            "id",
+            "factory",
+            "factory_name",
+            "code",
+            "name",
+            "description",
+            "head",
+            "created_at",
+        ]
 
 
 class ProductionLineSerializer(serializers.ModelSerializer):
@@ -33,9 +56,19 @@ class ProductionLineSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProductionLine
         fields = [
-            "id", "factory", "factory_name", "department", "department_name",
-            "code", "name", "status", "target_units_per_hour", "supervisor",
-            "machine_count", "created_at", "updated_at",
+            "id",
+            "factory",
+            "factory_name",
+            "department",
+            "department_name",
+            "code",
+            "name",
+            "status",
+            "target_units_per_hour",
+            "supervisor",
+            "machine_count",
+            "created_at",
+            "updated_at",
         ]
 
 
@@ -44,7 +77,16 @@ class ShiftSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Shift
-        fields = ["id", "factory", "factory_name", "code", "name", "start_time", "end_time", "is_active"]
+        fields = [
+            "id",
+            "factory",
+            "factory_name",
+            "code",
+            "name",
+            "start_time",
+            "end_time",
+            "is_active",
+        ]
 
 
 class OperatorSerializer(serializers.ModelSerializer):
@@ -55,7 +97,18 @@ class OperatorSerializer(serializers.ModelSerializer):
     class Meta:
         model = Operator
         fields = [
-            "id", "user", "employee_code", "full_name", "factory", "factory_name",
-            "department", "assigned_line", "line_name", "shift", "shift_name",
-            "skill_level", "is_active", "created_at",
+            "id",
+            "user",
+            "employee_code",
+            "full_name",
+            "factory",
+            "factory_name",
+            "department",
+            "assigned_line",
+            "line_name",
+            "shift",
+            "shift_name",
+            "skill_level",
+            "is_active",
+            "created_at",
         ]

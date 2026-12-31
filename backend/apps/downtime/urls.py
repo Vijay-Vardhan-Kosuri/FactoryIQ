@@ -1,6 +1,8 @@
 """URL routes for downtime."""
+
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
+
 from .views import (
     DowntimePredictionViewSet,
     DowntimeRecordViewSet,

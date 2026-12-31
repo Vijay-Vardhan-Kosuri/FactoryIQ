@@ -1,10 +1,12 @@
 """URL routes for predictive maintenance."""
+
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
+
 from .views import (
     MLModelVersionViewSet,
-    PredictMachineView,
     PredictiveResultViewSet,
+    PredictMachineView,
     TrainModelView,
 )
 

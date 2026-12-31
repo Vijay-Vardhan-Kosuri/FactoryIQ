@@ -1,5 +1,7 @@
 """Machine model for industrial equipment tracking."""
+
 from django.db import models
+
 from apps.core.models import SoftDeleteModel
 
 
@@ -32,16 +34,26 @@ class Machine(SoftDeleteModel):
 
     machine_code = models.CharField(max_length=50, unique=True, db_index=True)
     name = models.CharField(max_length=160)
-    category = models.CharField(max_length=50, choices=CATEGORY_CHOICES, default="cnc_mill", db_index=True)
+    category = models.CharField(
+        max_length=50, choices=CATEGORY_CHOICES, default="cnc_mill", db_index=True
+    )
     manufacturer = models.CharField(max_length=120)
     model_number = models.CharField(max_length=100, blank=True)
     serial_number = models.CharField(max_length=100, blank=True)
     installation_date = models.DateField()
-    factory = models.ForeignKey("factories.Factory", on_delete=models.CASCADE, related_name="machines")
-    production_line = models.ForeignKey(
-        "factories.ProductionLine", on_delete=models.SET_NULL, null=True, blank=True, related_name="machines"
+    factory = models.ForeignKey(
+        "factories.Factory", on_delete=models.CASCADE, related_name="machines"
     )
-    status = models.CharField(max_length=30, choices=STATUS_CHOICES, default=STATUS_RUNNING, db_index=True)
+    production_line = models.ForeignKey(
+        "factories.ProductionLine",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="machines",
+    )
+    status = models.CharField(
+        max_length=30, choices=STATUS_CHOICES, default=STATUS_RUNNING, db_index=True
+    )
     operating_hours = models.FloatField(default=0.0)
     rated_capacity_per_hour = models.PositiveIntegerField(default=60)
     ideal_cycle_time_sec = models.FloatField(default=60.0)

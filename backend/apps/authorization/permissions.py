@@ -1,4 +1,5 @@
 """RBAC permission enforcement and factory-level data isolation."""
+
 from rest_framework.permissions import BasePermission
 
 
@@ -16,7 +17,11 @@ def user_permissions_set(user) -> set[str]:
     if user.is_superuser or user_has_role(user, "super_admin"):
         return {"*"}
     perms = set()
-    assignments = user.role_assignments.select_related("role").prefetch_related("role__permissions").filter(is_active=True)
+    assignments = (
+        user.role_assignments.select_related("role")
+        .prefetch_related("role__permissions")
+        .filter(is_active=True)
+    )
     for assignment in assignments:
         for perm in assignment.role.permissions.all():
             perms.add(perm.code)
@@ -33,7 +38,9 @@ def get_accessible_factory_ids(user) -> list | None:
     if assignments.filter(factory__isnull=True).exists():
         # Global role (e.g. Data Analyst with no factory restriction)
         return None
-    return list(assignments.filter(factory__isnull=False).values_list("factory_id", flat=True).distinct())
+    return list(
+        assignments.filter(factory__isnull=False).values_list("factory_id", flat=True).distinct()
+    )
 
 
 class HasRBACPermission(BasePermission):

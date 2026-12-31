@@ -1,8 +1,15 @@
 """Views for factories, departments, production lines, shifts, and operators."""
+
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
-from apps.authorization.permissions import FactoryScopeMixin, HasRBACPermission, get_accessible_factory_ids
+
+from apps.authorization.permissions import (
+    FactoryScopeMixin,
+    HasRBACPermission,
+    get_accessible_factory_ids,
+)
 from apps.authorization.services import AuditService
+
 from .models import Department, Factory, Operator, ProductionLine, Shift
 from .serializers import (
     DepartmentSerializer,
@@ -37,11 +44,20 @@ class FactoryViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         obj = serializer.save()
-        AuditService.log(self.request.user, "factory_created", "factories", "Factory", str(obj.id), {"code": obj.code})
+        AuditService.log(
+            self.request.user,
+            "factory_created",
+            "factories",
+            "Factory",
+            str(obj.id),
+            {"code": obj.code},
+        )
 
     def perform_destroy(self, instance):
         instance.soft_delete()
-        AuditService.log(self.request.user, "factory_deleted", "factories", "Factory", str(instance.id))
+        AuditService.log(
+            self.request.user, "factory_deleted", "factories", "Factory", str(instance.id)
+        )
 
 
 class DepartmentViewSet(FactoryScopeMixin, viewsets.ModelViewSet):
@@ -101,7 +117,9 @@ class ShiftViewSet(FactoryScopeMixin, viewsets.ModelViewSet):
 
 
 class OperatorViewSet(FactoryScopeMixin, viewsets.ModelViewSet):
-    queryset = Operator.objects.select_related("factory", "department", "assigned_line", "shift").all()
+    queryset = Operator.objects.select_related(
+        "factory", "department", "assigned_line", "shift"
+    ).all()
     serializer_class = OperatorSerializer
     permission_classes = [IsAuthenticated, HasRBACPermission]
     permission_map = {

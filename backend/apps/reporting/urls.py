@@ -1,5 +1,7 @@
 """URL routes for reporting and executive dashboard."""
+
 from django.urls import path
+
 from .views import ExecutiveDashboardView, ReportExportView, ReportPreviewView
 
 urlpatterns = [

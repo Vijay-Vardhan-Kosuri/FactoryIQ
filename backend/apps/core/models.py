@@ -1,5 +1,7 @@
 """Abstract base models for timestamps and soft deletion."""
+
 import uuid
+
 from django.db import models
 from django.utils import timezone
 

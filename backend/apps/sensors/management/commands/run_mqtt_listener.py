@@ -1,7 +1,10 @@
 """Management command to subscribe to MQTT broker topics for industrial sensor ingestion."""
+
 import logging
+
 from django.conf import settings
 from django.core.management.base import BaseCommand
+
 from apps.sensors.mqtt_client import handle_mqtt_message
 
 logger = logging.getLogger("apps.sensors.mqtt")
@@ -16,7 +19,9 @@ class Command(BaseCommand):
         topic = f"{settings.MQTT_TOPIC_PREFIX}/#"
 
         def on_connect(client, userdata, flags, reason_code, properties=None):
-            self.stdout.write(f"Connected to MQTT broker {settings.MQTT_BROKER_HOST}:{settings.MQTT_BROKER_PORT}, subscribing to {topic}")
+            self.stdout.write(
+                f"Connected to MQTT broker {settings.MQTT_BROKER_HOST}:{settings.MQTT_BROKER_PORT}, subscribing to {topic}"
+            )
             client.subscribe(topic)
 
         def on_message(client, userdata, msg):

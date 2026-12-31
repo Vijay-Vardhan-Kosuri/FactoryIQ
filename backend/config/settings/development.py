@@ -1,5 +1,7 @@
 """Development settings supporting PostgreSQL or SQLite fallback."""
+
 import os
+
 from .base import *  # noqa: F403, F401
 
 DEBUG = True

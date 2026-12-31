@@ -1,6 +1,8 @@
 """URL routes for sensors."""
+
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
+
 from .views import MachineSensorViewSet, SensorIngestView, SensorReadingViewSet
 
 router = DefaultRouter()

@@ -1,12 +1,16 @@
 """Authentication and user management service layer."""
-from datetime import timedelta
+
 import logging
+from datetime import timedelta
+
 from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
 from django.db import transaction
 from django.utils import timezone
 from rest_framework_simplejwt.tokens import RefreshToken
+
 from apps.core.exceptions import ServiceError
+
 from .models import LoginHistory, PasswordResetToken, User, UserActivity
 
 logger = logging.getLogger("apps.accounts")
@@ -52,7 +56,9 @@ class AuthService:
         return user
 
     @staticmethod
-    def authenticate_user(email: str, password: str, ip_address: str | None = None, user_agent: str = "") -> dict:
+    def authenticate_user(
+        email: str, password: str, ip_address: str | None = None, user_agent: str = ""
+    ) -> dict:
         email_norm = email.strip().lower()
         existing_user = User.objects.filter(email__iexact=email_norm).first()
 
@@ -107,7 +113,15 @@ class AuthService:
         user.last_login = timezone.now()
         if ip_address:
             user.last_login_ip = ip_address
-        user.save(update_fields=["failed_login_attempts", "locked_until", "last_login", "last_login_ip", "updated_at"])
+        user.save(
+            update_fields=[
+                "failed_login_attempts",
+                "locked_until",
+                "last_login",
+                "last_login_ip",
+                "updated_at",
+            ]
+        )
 
         LoginHistory.objects.create(
             user=user,
@@ -116,7 +130,9 @@ class AuthService:
             user_agent=user_agent,
             success=True,
         )
-        AuthService.log_activity(user, "user_login", "accounts", "User", str(user.id), ip_address=ip_address)
+        AuthService.log_activity(
+            user, "user_login", "accounts", "User", str(user.id), ip_address=ip_address
+        )
 
         refresh = RefreshToken.for_user(user)
         return {
@@ -179,7 +195,9 @@ class AuthService:
         )
         token.is_used = True
         token.save(update_fields=["is_used", "updated_at"])
-        AuthService.log_activity(token.user, "password_reset_completed", "accounts", "User", str(token.user.id))
+        AuthService.log_activity(
+            token.user, "password_reset_completed", "accounts", "User", str(token.user.id)
+        )
 
     @staticmethod
     def log_activity(

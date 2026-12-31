@@ -1,10 +1,13 @@
 """Serializers, views, and URLs for sensors and IoT ingestion."""
+
 from rest_framework import serializers, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
 from apps.authorization.permissions import FactoryScopeMixin, HasRBACPermission
+
 from .models import MachineSensor, SensorReading
 from .services import SensorIngestionService
 
@@ -17,10 +20,23 @@ class MachineSensorSerializer(serializers.ModelSerializer):
     class Meta:
         model = MachineSensor
         fields = [
-            "id", "sensor_code", "name", "sensor_type", "machine", "machine_code",
-            "machine_name", "factory", "factory_name", "unit", "min_threshold",
-            "max_threshold", "connectivity_status", "mqtt_topic", "last_reading_at",
-            "is_simulated", "created_at",
+            "id",
+            "sensor_code",
+            "name",
+            "sensor_type",
+            "machine",
+            "machine_code",
+            "machine_name",
+            "factory",
+            "factory_name",
+            "unit",
+            "min_threshold",
+            "max_threshold",
+            "connectivity_status",
+            "mqtt_topic",
+            "last_reading_at",
+            "is_simulated",
+            "created_at",
         ]
 
 
@@ -32,9 +48,18 @@ class SensorReadingSerializer(serializers.ModelSerializer):
     class Meta:
         model = SensorReading
         fields = [
-            "id", "sensor", "sensor_code", "sensor_type", "machine",
-            "machine_code", "value", "unit", "is_anomaly", "is_simulated",
-            "source", "recorded_at",
+            "id",
+            "sensor",
+            "sensor_code",
+            "sensor_type",
+            "machine",
+            "machine_code",
+            "value",
+            "unit",
+            "is_anomaly",
+            "is_simulated",
+            "source",
+            "recorded_at",
         ]
 
 

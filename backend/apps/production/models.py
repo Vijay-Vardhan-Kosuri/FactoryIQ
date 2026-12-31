@@ -1,7 +1,9 @@
 """ProductionOrder, ProductionTarget, and ProductionRecord models."""
+
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
+
 from apps.core.models import SoftDeleteModel, TimeStampedModel
 
 
@@ -33,26 +35,38 @@ class ProductionOrder(SoftDeleteModel):
     order_number = models.CharField(max_length=50, unique=True, db_index=True)
     product_name = models.CharField(max_length=160)
     product_sku = models.CharField(max_length=80, db_index=True)
-    factory = models.ForeignKey("factories.Factory", on_delete=models.CASCADE, related_name="production_orders")
+    factory = models.ForeignKey(
+        "factories.Factory", on_delete=models.CASCADE, related_name="production_orders"
+    )
     production_line = models.ForeignKey(
         "factories.ProductionLine", on_delete=models.CASCADE, related_name="production_orders"
     )
     target_quantity = models.PositiveIntegerField()
     produced_quantity = models.PositiveIntegerField(default=0)
     wip_inventory = models.PositiveIntegerField(default=0)
-    status = models.CharField(max_length=24, choices=STATUS_CHOICES, default=STATUS_SCHEDULED, db_index=True)
+    status = models.CharField(
+        max_length=24, choices=STATUS_CHOICES, default=STATUS_SCHEDULED, db_index=True
+    )
     priority = models.CharField(max_length=16, choices=PRIORITY_CHOICES, default="medium")
     scheduled_start = models.DateTimeField()
     scheduled_end = models.DateTimeField()
     actual_start = models.DateTimeField(null=True, blank=True)
     actual_end = models.DateTimeField(null=True, blank=True)
     assigned_operator = models.ForeignKey(
-        "factories.Operator", on_delete=models.SET_NULL, null=True, blank=True, related_name="production_orders"
+        "factories.Operator",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="production_orders",
     )
     is_bottleneck = models.BooleanField(default=False, db_index=True)
     notes = models.TextField(blank=True)
     created_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="created_orders"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="created_orders",
     )
 
     class Meta:
@@ -76,7 +90,9 @@ class ProductionOrder(SoftDeleteModel):
 class ProductionTarget(TimeStampedModel):
     """Daily shift-based production target per production line."""
 
-    factory = models.ForeignKey("factories.Factory", on_delete=models.CASCADE, related_name="production_targets")
+    factory = models.ForeignKey(
+        "factories.Factory", on_delete=models.CASCADE, related_name="production_targets"
+    )
     production_line = models.ForeignKey(
         "factories.ProductionLine", on_delete=models.CASCADE, related_name="production_targets"
     )
@@ -99,13 +115,19 @@ class ProductionTarget(TimeStampedModel):
 class ProductionRecord(TimeStampedModel):
     """Granular production output entry tied to an order and line."""
 
-    production_order = models.ForeignKey(ProductionOrder, on_delete=models.CASCADE, related_name="records")
-    factory = models.ForeignKey("factories.Factory", on_delete=models.CASCADE, related_name="production_records")
+    production_order = models.ForeignKey(
+        ProductionOrder, on_delete=models.CASCADE, related_name="records"
+    )
+    factory = models.ForeignKey(
+        "factories.Factory", on_delete=models.CASCADE, related_name="production_records"
+    )
     production_line = models.ForeignKey(
         "factories.ProductionLine", on_delete=models.CASCADE, related_name="production_records"
     )
     shift = models.ForeignKey("factories.Shift", on_delete=models.SET_NULL, null=True, blank=True)
-    operator = models.ForeignKey("factories.Operator", on_delete=models.SET_NULL, null=True, blank=True)
+    operator = models.ForeignKey(
+        "factories.Operator", on_delete=models.SET_NULL, null=True, blank=True
+    )
     quantity_produced = models.PositiveIntegerField()
     quantity_defective = models.PositiveIntegerField(default=0)
     wip_units = models.PositiveIntegerField(default=0)

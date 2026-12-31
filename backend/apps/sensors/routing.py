@@ -1,4 +1,5 @@
 """WebSocket consumer and routing for live sensor telemetry."""
+
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
 from django.urls import re_path
 

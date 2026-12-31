@@ -1,7 +1,10 @@
 """Machine analytics and OEE calculation service."""
+
 from datetime import timedelta
+
 from django.db.models import Sum
 from django.utils import timezone
+
 from .models import Machine
 
 
@@ -14,6 +17,7 @@ class MachineAnalyticsService:
         planned_hours = max(days * 16.0, 1.0)  # 2 shifts x 8h/day
 
         from apps.downtime.models import DowntimeRecord
+
         downtime_hours = (
             DowntimeRecord.objects.filter(machine=machine, start_time__gte=since)
             .aggregate(total=Sum("duration_minutes"))
@@ -25,6 +29,7 @@ class MachineAnalyticsService:
         availability = round(min(max(run_time / planned_hours, 0.0), 1.0) * 100.0, 2)
 
         from apps.production.models import ProductionRecord
+
         prod_agg = ProductionRecord.objects.filter(
             production_line=machine.production_line,
             recorded_at__gte=since,

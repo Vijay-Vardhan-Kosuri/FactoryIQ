@@ -1,6 +1,8 @@
 """RBAC models: Permission, Role, UserRoleAssignment, AuditLog, SystemConfiguration."""
+
 from django.conf import settings
 from django.db import models
+
 from apps.core.models import TimeStampedModel
 
 
@@ -53,13 +55,25 @@ class UserRoleAssignment(TimeStampedModel):
     )
     role = models.ForeignKey(Role, on_delete=models.CASCADE, related_name="user_assignments")
     factory = models.ForeignKey(
-        "factories.Factory", on_delete=models.CASCADE, null=True, blank=True, related_name="role_assignments"
+        "factories.Factory",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="role_assignments",
     )
     department = models.ForeignKey(
-        "factories.Department", on_delete=models.CASCADE, null=True, blank=True, related_name="role_assignments"
+        "factories.Department",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="role_assignments",
     )
     assigned_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="granted_roles"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="granted_roles",
     )
     is_active = models.BooleanField(default=True, db_index=True)
 
@@ -81,7 +95,11 @@ class AuditLog(TimeStampedModel):
     """Immutable audit log for security, RBAC, and administrative actions."""
 
     actor = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="audit_logs"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="audit_logs",
     )
     action = models.CharField(max_length=120, db_index=True)
     module = models.CharField(max_length=80, db_index=True)

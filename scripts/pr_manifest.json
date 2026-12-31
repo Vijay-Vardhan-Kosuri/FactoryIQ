@@ -1,0 +1,1202 @@
+[
+  {
+    "pr_number": 1,
+    "phase": "Phase 01: Foundation",
+    "developer": "dev1",
+    "title": "Initialize Manufacturing Analytics Repository",
+    "branch": "pr-001/initialize-manufacturing-analytics-reposit",
+    "commit": "chore: initialize manufacturing analytics repository",
+    "target_file": "README.md",
+    "note": "Document repository layout and module boundaries"
+  },
+  {
+    "pr_number": 2,
+    "phase": "Phase 01: Foundation",
+    "developer": "dev1",
+    "title": "Configure Django Backend Project",
+    "branch": "pr-002/configure-django-backend-project",
+    "commit": "feat(backend): initialize django backend",
+    "target_file": "backend/config/urls.py",
+    "note": "Configure API v1 root routing and OpenAPI schema"
+  },
+  {
+    "pr_number": 3,
+    "phase": "Phase 01: Foundation",
+    "developer": "dev2",
+    "title": "Initialize React Frontend",
+    "branch": "pr-003/initialize-react-frontend",
+    "commit": "feat(frontend): initialize react typescript application",
+    "target_file": "frontend/vite.config.ts",
+    "note": "Configure Vite dev server and API/WebSocket proxy"
+  },
+  {
+    "pr_number": 4,
+    "phase": "Phase 01: Foundation",
+    "developer": "dev1",
+    "title": "Configure PostgreSQL Database",
+    "branch": "pr-004/configure-postgresql-database",
+    "commit": "feat(database): configure postgresql integration",
+    "target_file": "backend/config/settings/development.py",
+    "note": "Configure PostgreSQL and SQLite development fallback"
+  },
+  {
+    "pr_number": 5,
+    "phase": "Phase 01: Foundation",
+    "developer": "dev1",
+    "title": "Add Environment Configuration",
+    "branch": "pr-005/add-environment-configuration",
+    "commit": "chore(config): add environment configuration",
+    "target_file": "backend/config/settings/base.py",
+    "note": "Centralize environment-driven Django, JWT, Celery, and MQTT settings"
+  },
+  {
+    "pr_number": 6,
+    "phase": "Phase 01: Foundation",
+    "developer": "dev1",
+    "title": "Configure Backend Application Modules",
+    "branch": "pr-006/configure-backend-application-modules",
+    "commit": "feat(backend): organize modular django applications",
+    "target_file": "backend/apps/core/models.py",
+    "note": "Provide UUID timestamped and soft-delete base models"
+  },
+  {
+    "pr_number": 7,
+    "phase": "Phase 01: Foundation",
+    "developer": "dev2",
+    "title": "Configure Frontend Routing",
+    "branch": "pr-007/configure-frontend-routing",
+    "commit": "feat(frontend): configure application routing",
+    "target_file": "frontend/src/App.tsx",
+    "note": "Configure React Router v6 routes and QueryClient provider"
+  },
+  {
+    "pr_number": 8,
+    "phase": "Phase 01: Foundation",
+    "developer": "dev2",
+    "title": "Build Main Application Layout",
+    "branch": "pr-008/build-main-application-layout",
+    "commit": "feat(ui): implement main application layout",
+    "target_file": "frontend/src/components/layout/AppLayout.tsx",
+    "note": "Implement responsive enterprise sidebar, header, and notification bell"
+  },
+  {
+    "pr_number": 9,
+    "phase": "Phase 01: Foundation",
+    "developer": "dev1",
+    "title": "Add Docker Development Environment",
+    "branch": "pr-009/add-docker-development-environment",
+    "commit": "chore(docker): configure development environment",
+    "target_file": "docker-compose.yml",
+    "note": "Orchestrate PostgreSQL, Redis, Mosquitto, Celery, backend, and frontend"
+  },
+  {
+    "pr_number": 10,
+    "phase": "Phase 01: Foundation",
+    "developer": "dev2",
+    "title": "Add Initial GitHub Actions CI Workflow",
+    "branch": "pr-010/add-initial-github-actions-ci-workflow",
+    "commit": "ci: add initial github actions workflow",
+    "target_file": ".github/workflows/ci.yml",
+    "note": "Configure automated backend and frontend CI checks on main"
+  },
+  {
+    "pr_number": 11,
+    "phase": "Phase 02: Authentication",
+    "developer": "dev1",
+    "title": "Implement Custom User Model",
+    "branch": "pr-011/implement-custom-user-model",
+    "commit": "feat(auth): implement custom user model",
+    "target_file": "backend/apps/accounts/models.py",
+    "note": "Define custom User model with lockout and employee metadata"
+  },
+  {
+    "pr_number": 12,
+    "phase": "Phase 02: Authentication",
+    "developer": "dev1",
+    "title": "Implement User Registration API",
+    "branch": "pr-012/implement-user-registration-api",
+    "commit": "feat(auth): add user registration api",
+    "target_file": "backend/apps/accounts/serializers.py",
+    "note": "Add registration and user profile serializers"
+  },
+  {
+    "pr_number": 13,
+    "phase": "Phase 02: Authentication",
+    "developer": "dev1",
+    "title": "Implement Secure Login API",
+    "branch": "pr-013/implement-secure-login-api",
+    "commit": "feat(auth): implement jwt login",
+    "target_file": "backend/apps/accounts/services.py",
+    "note": "Enforce credential verification, JWT issuance, and lockout"
+  },
+  {
+    "pr_number": 14,
+    "phase": "Phase 02: Authentication",
+    "developer": "dev1",
+    "title": "Implement Logout and Token Management",
+    "branch": "pr-014/implement-logout-and-token-management",
+    "commit": "feat(auth): implement logout and token management",
+    "target_file": "frontend/src/api/client.ts",
+    "note": "Configure Axios JWT bearer injection and refresh rotation"
+  },
+  {
+    "pr_number": 15,
+    "phase": "Phase 02: Authentication",
+    "developer": "dev2",
+    "title": "Add Password Reset Workflow",
+    "branch": "pr-015/add-password-reset-workflow",
+    "commit": "feat(auth): add password reset workflow",
+    "target_file": "frontend/src/features/auth/LoginPage.tsx",
+    "note": "Implement login form, Zod validation, and quick-fill demo selector"
+  },
+  {
+    "pr_number": 16,
+    "phase": "Phase 02: Authentication",
+    "developer": "dev2",
+    "title": "Implement User Profile Management",
+    "branch": "pr-016/implement-user-profile-management",
+    "commit": "feat(users): implement profile management",
+    "target_file": "frontend/src/features/auth/ProfilePage.tsx",
+    "note": "Implement profile editing and password change UI"
+  },
+  {
+    "pr_number": 17,
+    "phase": "Phase 02: Authentication",
+    "developer": "dev1",
+    "title": "Add Account Activation and Deactivation",
+    "branch": "pr-017/add-account-activation-and-deactivation",
+    "commit": "feat(users): add account status management",
+    "target_file": "backend/apps/accounts/views.py",
+    "note": "Add user activation toggle and management viewset"
+  },
+  {
+    "pr_number": 18,
+    "phase": "Phase 02: Authentication",
+    "developer": "dev1",
+    "title": "Implement Login History Tracking",
+    "branch": "pr-018/implement-login-history-tracking",
+    "commit": "feat(security): track user login history",
+    "target_file": "backend/apps/accounts/urls.py",
+    "note": "Expose login history and activity tracking routes"
+  },
+  {
+    "pr_number": 19,
+    "phase": "Phase 02: Authentication",
+    "developer": "dev2",
+    "title": "Add Failed Login Attempt Monitoring",
+    "branch": "pr-019/add-failed-login-attempt-monitoring",
+    "commit": "feat(security): monitor failed login attempts",
+    "target_file": "frontend/src/context/AuthContext.tsx",
+    "note": "Manage client auth state, permissions, and session lifecycle"
+  },
+  {
+    "pr_number": 20,
+    "phase": "Phase 02: Authentication",
+    "developer": "dev2",
+    "title": "Add Authentication Test Coverage",
+    "branch": "pr-020/add-authentication-test-coverage",
+    "commit": "test(auth): cover authentication workflows",
+    "target_file": "backend/tests/test_02_auth_login_lockout.py",
+    "note": "Verify JWT login, failed attempts, and 5-strike lockout"
+  },
+  {
+    "pr_number": 21,
+    "phase": "Phase 03: RBAC & Factories",
+    "developer": "dev1",
+    "title": "Create Role and Permission Models",
+    "branch": "pr-021/create-role-and-permission-models",
+    "commit": "feat(rbac): create role and permission models",
+    "target_file": "backend/apps/authorization/models.py",
+    "note": "Model Role, Permission, UserRoleAssignment, AuditLog, and SystemConfiguration"
+  },
+  {
+    "pr_number": 22,
+    "phase": "Phase 03: RBAC & Factories",
+    "developer": "dev1",
+    "title": "Implement Super Admin Permissions",
+    "branch": "pr-022/implement-super-admin-permissions",
+    "commit": "feat(rbac): implement super admin permissions",
+    "target_file": "backend/apps/authorization/services.py",
+    "note": "Seed 7 enterprise roles and 25 module-level permissions"
+  },
+  {
+    "pr_number": 23,
+    "phase": "Phase 03: RBAC & Factories",
+    "developer": "dev1",
+    "title": "Implement Factory Manager Role",
+    "branch": "pr-023/implement-factory-manager-role",
+    "commit": "feat(rbac): add factory manager role",
+    "target_file": "backend/apps/authorization/permissions.py",
+    "note": "Implement FactoryScopeMixin and RBAC permission checks"
+  },
+  {
+    "pr_number": 24,
+    "phase": "Phase 03: RBAC & Factories",
+    "developer": "dev1",
+    "title": "Implement Production and Maintenance Roles",
+    "branch": "pr-024/implement-production-and-maintenance-roles",
+    "commit": "feat(rbac): configure operational roles",
+    "target_file": "backend/apps/authorization/serializers.py",
+    "note": "Serialize roles, permissions, and scoped role assignments"
+  },
+  {
+    "pr_number": 25,
+    "phase": "Phase 03: RBAC & Factories",
+    "developer": "dev1",
+    "title": "Implement Quality and Operator Roles",
+    "branch": "pr-025/implement-quality-and-operator-roles",
+    "commit": "feat(rbac): configure quality and operator roles",
+    "target_file": "backend/apps/authorization/views.py",
+    "note": "Expose RBAC role, assignment, and audit log endpoints"
+  },
+  {
+    "pr_number": 26,
+    "phase": "Phase 03: RBAC & Factories",
+    "developer": "dev2",
+    "title": "Implement Data Analyst Role",
+    "branch": "pr-026/implement-data-analyst-role",
+    "commit": "feat(rbac): add data analyst role",
+    "target_file": "backend/apps/authorization/urls.py",
+    "note": "Register RBAC and system configuration URL routes"
+  },
+  {
+    "pr_number": 27,
+    "phase": "Phase 03: RBAC & Factories",
+    "developer": "dev2",
+    "title": "Add Backend Permission Enforcement",
+    "branch": "pr-027/add-backend-permission-enforcement",
+    "commit": "feat(rbac): enforce api permissions",
+    "target_file": "backend/tests/test_04_rbac_isolation.py",
+    "note": "Verify RBAC enforcement and factory-level data isolation"
+  },
+  {
+    "pr_number": 28,
+    "phase": "Phase 03: RBAC & Factories",
+    "developer": "dev2",
+    "title": "Implement Frontend Route Protection",
+    "branch": "pr-028/implement-frontend-route-protection",
+    "commit": "feat(rbac): implement frontend access control",
+    "target_file": "frontend/src/components/layout/ProtectedRoute.tsx",
+    "note": "Guard routes by authentication and module permission"
+  },
+  {
+    "pr_number": 29,
+    "phase": "Phase 03: RBAC & Factories",
+    "developer": "dev1",
+    "title": "Implement Factory Management",
+    "branch": "pr-029/implement-factory-management",
+    "commit": "feat(factories): implement factory management",
+    "target_file": "backend/apps/factories/models.py",
+    "note": "Model Factory, Department, ProductionLine, Shift, and Operator"
+  },
+  {
+    "pr_number": 30,
+    "phase": "Phase 03: RBAC & Factories",
+    "developer": "dev2",
+    "title": "Add Department and Factory Assignment",
+    "branch": "pr-030/add-department-and-factory-assignment",
+    "commit": "feat(factories): add department and user assignments",
+    "target_file": "frontend/src/features/factories/FactoriesPage.tsx",
+    "note": "Build factories, production lines, and operators management UI"
+  },
+  {
+    "pr_number": 31,
+    "phase": "Phase 04: Production",
+    "developer": "dev1",
+    "title": "Implement Production Line Management",
+    "branch": "pr-031/implement-production-line-management",
+    "commit": "feat(production): implement production line management",
+    "target_file": "backend/apps/factories/views.py",
+    "note": "Expose factory, department, line, shift, and operator APIs"
+  },
+  {
+    "pr_number": 32,
+    "phase": "Phase 04: Production",
+    "developer": "dev1",
+    "title": "Implement Product Catalog Management",
+    "branch": "pr-032/implement-product-catalog-management",
+    "commit": "feat(products): implement product catalog",
+    "target_file": "backend/apps/quality/models.py",
+    "note": "Define Product catalog and target defect rate model"
+  },
+  {
+    "pr_number": 33,
+    "phase": "Phase 04: Production",
+    "developer": "dev1",
+    "title": "Implement Production Order Management",
+    "branch": "pr-033/implement-production-order-management",
+    "commit": "feat(production): implement production orders",
+    "target_file": "backend/apps/production/models.py",
+    "note": "Model ProductionOrder, ProductionTarget, and ProductionRecord"
+  },
+  {
+    "pr_number": 34,
+    "phase": "Phase 04: Production",
+    "developer": "dev1",
+    "title": "Implement Production Scheduling",
+    "branch": "pr-034/implement-production-scheduling",
+    "commit": "feat(production): add production scheduling",
+    "target_file": "backend/apps/production/serializers.py",
+    "note": "Serialize production orders, targets, and completion percentage"
+  },
+  {
+    "pr_number": 35,
+    "phase": "Phase 04: Production",
+    "developer": "dev1",
+    "title": "Implement Production Target Management",
+    "branch": "pr-035/implement-production-target-management",
+    "commit": "feat(production): implement production targets",
+    "target_file": "backend/apps/production/views.py",
+    "note": "Provide order, target, output recording, and summary endpoints"
+  },
+  {
+    "pr_number": 36,
+    "phase": "Phase 04: Production",
+    "developer": "dev1",
+    "title": "Add Production Quantity Recording",
+    "branch": "pr-036/add-production-quantity-recording",
+    "commit": "feat(production): record production output",
+    "target_file": "backend/apps/production/services.py",
+    "note": "Record production output, auto-complete orders, and broadcast WS"
+  },
+  {
+    "pr_number": 37,
+    "phase": "Phase 04: Production",
+    "developer": "dev2",
+    "title": "Implement Shift Management",
+    "branch": "pr-037/implement-shift-management",
+    "commit": "feat(production): implement shift management",
+    "target_file": "backend/apps/factories/serializers.py",
+    "note": "Serialize shifts and factory operational metadata"
+  },
+  {
+    "pr_number": 38,
+    "phase": "Phase 04: Production",
+    "developer": "dev2",
+    "title": "Add Operator Assignment Management",
+    "branch": "pr-038/add-operator-assignment-management",
+    "commit": "feat(production): manage operator assignments",
+    "target_file": "backend/tests/test_34_operator_production_rbac.py",
+    "note": "Verify operator production recording and order creation restrictions"
+  },
+  {
+    "pr_number": 39,
+    "phase": "Phase 04: Production",
+    "developer": "dev2",
+    "title": "Implement Production Performance Calculations",
+    "branch": "pr-039/implement-production-performance-calculati",
+    "commit": "feat(analytics): calculate production performance",
+    "target_file": "backend/tests/test_32_production_autocompletion.py",
+    "note": "Verify completion percentage and automatic order completion"
+  },
+  {
+    "pr_number": 40,
+    "phase": "Phase 04: Production",
+    "developer": "dev2",
+    "title": "Build Production Monitoring Dashboard",
+    "branch": "pr-040/build-production-monitoring-dashboard",
+    "commit": "feat(dashboard): add production monitoring dashboard",
+    "target_file": "frontend/src/features/production/ProductionMonitoringPage.tsx",
+    "note": "Build live production monitoring UI with charts and modals"
+  },
+  {
+    "pr_number": 41,
+    "phase": "Phase 05: Machines & OEE",
+    "developer": "dev1",
+    "title": "Implement Machine Registration",
+    "branch": "pr-041/implement-machine-registration",
+    "commit": "feat(machines): implement machine registration",
+    "target_file": "backend/apps/machines/models.py",
+    "note": "Model industrial Machine asset registry and telemetry snapshot"
+  },
+  {
+    "pr_number": 42,
+    "phase": "Phase 05: Machines & OEE",
+    "developer": "dev1",
+    "title": "Add Machine Category Management",
+    "branch": "pr-042/add-machine-category-management",
+    "commit": "feat(machines): add machine categories",
+    "target_file": "backend/apps/machines/serializers.py",
+    "note": "Serialize machine categories, telemetry, and factory relations"
+  },
+  {
+    "pr_number": 43,
+    "phase": "Phase 05: Machines & OEE",
+    "developer": "dev1",
+    "title": "Implement Machine Status Management",
+    "branch": "pr-043/implement-machine-status-management",
+    "commit": "feat(machines): manage machine operating status",
+    "target_file": "backend/apps/machines/views.py",
+    "note": "Expose machine CRUD, status transitions, and OEE endpoints"
+  },
+  {
+    "pr_number": 44,
+    "phase": "Phase 05: Machines & OEE",
+    "developer": "dev1",
+    "title": "Add Machine Operating Hours Tracking",
+    "branch": "pr-044/add-machine-operating-hours-tracking",
+    "commit": "feat(machines): track operating hours",
+    "target_file": "backend/apps/machines/urls.py",
+    "note": "Register machine analytics and status routes"
+  },
+  {
+    "pr_number": 45,
+    "phase": "Phase 05: Machines & OEE",
+    "developer": "dev1",
+    "title": "Implement Machine Utilization Analytics",
+    "branch": "pr-045/implement-machine-utilization-analytics",
+    "commit": "feat(analytics): calculate machine utilization",
+    "target_file": "backend/apps/machines/services.py",
+    "note": "Compute fleet utilization and OEE metrics from DB records"
+  },
+  {
+    "pr_number": 46,
+    "phase": "Phase 05: Machines & OEE",
+    "developer": "dev1",
+    "title": "Implement Machine Availability Calculations",
+    "branch": "pr-046/implement-machine-availability-calculation",
+    "commit": "feat(analytics): calculate machine availability",
+    "target_file": "backend/tests/test_30_oee_calculation.py",
+    "note": "Verify availability reduction from recorded downtime"
+  },
+  {
+    "pr_number": 47,
+    "phase": "Phase 05: Machines & OEE",
+    "developer": "dev2",
+    "title": "Implement OEE Calculations",
+    "branch": "pr-047/implement-oee-calculations",
+    "commit": "feat(analytics): implement oee calculations",
+    "target_file": "backend/tests/test_07_machines_oee.py",
+    "note": "Test OEE components and machine status transitions"
+  },
+  {
+    "pr_number": 48,
+    "phase": "Phase 05: Machines & OEE",
+    "developer": "dev2",
+    "title": "Build Machine Performance Dashboard",
+    "branch": "pr-048/build-machine-performance-dashboard",
+    "commit": "feat(dashboard): add machine performance analytics",
+    "target_file": "frontend/src/features/machines/MachinesPage.tsx",
+    "note": "Build machine performance table, OEE chart, and status control"
+  },
+  {
+    "pr_number": 49,
+    "phase": "Phase 05: Machines & OEE",
+    "developer": "dev2",
+    "title": "Implement Machine History Tracking",
+    "branch": "pr-049/implement-machine-history-tracking",
+    "commit": "feat(machines): add machine history tracking",
+    "target_file": "backend/tests/test_28_machine_analytics_scope.py",
+    "note": "Verify factory-scoped isolation on fleet machine analytics"
+  },
+  {
+    "pr_number": 50,
+    "phase": "Phase 05: Machines & OEE",
+    "developer": "dev2",
+    "title": "Add Machine Analytics Tests",
+    "branch": "pr-050/add-machine-analytics-tests",
+    "commit": "test(machines): cover machine analytics",
+    "target_file": "frontend/src/__tests__/MachinesPage.test.tsx",
+    "note": "Verify MachinesPage telemetry rendering and interactions"
+  },
+  {
+    "pr_number": 51,
+    "phase": "Phase 06: IoT & Realtime",
+    "developer": "dev1",
+    "title": "Implement Sensor Registration",
+    "branch": "pr-051/implement-sensor-registration",
+    "commit": "feat(iot): implement sensor registration",
+    "target_file": "backend/apps/sensors/models.py",
+    "note": "Model MachineSensor and timestamped SensorReading"
+  },
+  {
+    "pr_number": 52,
+    "phase": "Phase 06: IoT & Realtime",
+    "developer": "dev1",
+    "title": "Associate Sensors With Machines",
+    "branch": "pr-052/associate-sensors-with-machines",
+    "commit": "feat(iot): map sensors to machines",
+    "target_file": "backend/apps/sensors/views.py",
+    "note": "Expose sensor device CRUD, readings, ingest, and simulator APIs"
+  },
+  {
+    "pr_number": 53,
+    "phase": "Phase 06: IoT & Realtime",
+    "developer": "dev1",
+    "title": "Implement Sensor Reading API",
+    "branch": "pr-053/implement-sensor-reading-api",
+    "commit": "feat(iot): implement sensor ingestion api",
+    "target_file": "backend/apps/sensors/services.py",
+    "note": "Validate incoming readings, update machine telemetry, and alert"
+  },
+  {
+    "pr_number": 54,
+    "phase": "Phase 06: IoT & Realtime",
+    "developer": "dev1",
+    "title": "Add MQTT Broker Integration",
+    "branch": "pr-054/add-mqtt-broker-integration",
+    "commit": "feat(iot): integrate mqtt messaging",
+    "target_file": "backend/apps/sensors/mqtt_client.py",
+    "note": "Implement Paho MQTT publish and message ingestion handler"
+  },
+  {
+    "pr_number": 55,
+    "phase": "Phase 06: IoT & Realtime",
+    "developer": "dev1",
+    "title": "Build Industrial Sensor Simulator",
+    "branch": "pr-055/build-industrial-sensor-simulator",
+    "commit": "feat(iot): add industrial sensor simulator",
+    "target_file": "backend/apps/sensors/management/commands/simulate_iot.py",
+    "note": "Add CLI command for continuous simulated IoT telemetry"
+  },
+  {
+    "pr_number": 56,
+    "phase": "Phase 06: IoT & Realtime",
+    "developer": "dev1",
+    "title": "Implement Sensor Threshold Configuration",
+    "branch": "pr-056/implement-sensor-threshold-configuration",
+    "commit": "feat(iot): configure sensor thresholds",
+    "target_file": "backend/apps/sensors/management/commands/run_mqtt_listener.py",
+    "note": "Add MQTT subscriber listener management command"
+  },
+  {
+    "pr_number": 57,
+    "phase": "Phase 06: IoT & Realtime",
+    "developer": "dev2",
+    "title": "Implement Abnormal Sensor Detection",
+    "branch": "pr-057/implement-abnormal-sensor-detection",
+    "commit": "feat(iot): detect abnormal sensor readings",
+    "target_file": "backend/tests/test_09_sensors_iot.py",
+    "note": "Verify threshold anomaly detection and alert generation"
+  },
+  {
+    "pr_number": 58,
+    "phase": "Phase 06: IoT & Realtime",
+    "developer": "dev2",
+    "title": "Configure Django Channels WebSockets",
+    "branch": "pr-058/configure-django-channels-websockets",
+    "commit": "feat(realtime): configure websocket communication",
+    "target_file": "backend/config/asgi.py",
+    "note": "Configure ASGI ProtocolTypeRouter for HTTP and WebSockets"
+  },
+  {
+    "pr_number": 59,
+    "phase": "Phase 06: IoT & Realtime",
+    "developer": "dev2",
+    "title": "Add Live Machine Monitoring",
+    "branch": "pr-059/add-live-machine-monitoring",
+    "commit": "feat(realtime): implement live machine monitoring",
+    "target_file": "frontend/src/features/sensors/SensorsPage.tsx",
+    "note": "Build IoT sensor telemetry stream and simulator UI"
+  },
+  {
+    "pr_number": 60,
+    "phase": "Phase 06: IoT & Realtime",
+    "developer": "dev2",
+    "title": "Add Live Production Dashboard Updates",
+    "branch": "pr-060/add-live-production-dashboard-updates",
+    "commit": "feat(realtime): stream production dashboard updates",
+    "target_file": "frontend/src/hooks/useWebSocket.ts",
+    "note": "Implement reusable WebSocket subscription hook"
+  },
+  {
+    "pr_number": 61,
+    "phase": "Phase 07: Predictive ML",
+    "developer": "dev1",
+    "title": "Prepare Machine Failure Training Dataset",
+    "branch": "pr-061/prepare-machine-failure-training-dataset",
+    "commit": "feat(ml): prepare machine failure dataset",
+    "target_file": "backend/apps/predictive_analytics/ml_pipeline.py",
+    "note": "Build feature extraction and training dataframe pipeline"
+  },
+  {
+    "pr_number": 62,
+    "phase": "Phase 07: Predictive ML",
+    "developer": "dev1",
+    "title": "Implement Predictive Maintenance Feature Engineering",
+    "branch": "pr-062/implement-predictive-maintenance-feature-e",
+    "commit": "feat(ml): implement maintenance feature engineering",
+    "target_file": "backend/apps/predictive_analytics/models.py",
+    "note": "Model MLModelVersion and PredictiveMaintenanceResult"
+  },
+  {
+    "pr_number": 63,
+    "phase": "Phase 07: Predictive ML",
+    "developer": "dev1",
+    "title": "Train Machine Failure Classification Model",
+    "branch": "pr-063/train-machine-failure-classification-model",
+    "commit": "feat(ml): train machine failure classifier",
+    "target_file": "backend/tests/test_10_predictive_ml.py",
+    "note": "Verify Random Forest and XGBoost training and scoring"
+  },
+  {
+    "pr_number": 64,
+    "phase": "Phase 07: Predictive ML",
+    "developer": "dev1",
+    "title": "Implement ML Model Evaluation",
+    "branch": "pr-064/implement-ml-model-evaluation",
+    "commit": "feat(ml): implement model evaluation",
+    "target_file": "backend/apps/predictive_analytics/evaluation.py",
+    "note": "Generate confusion matrix, ROC curve, and feature importance plots"
+  },
+  {
+    "pr_number": 65,
+    "phase": "Phase 07: Predictive ML",
+    "developer": "dev1",
+    "title": "Add Predictive Maintenance Inference API",
+    "branch": "pr-065/add-predictive-maintenance-inference-api",
+    "commit": "feat(ml): add predictive maintenance api",
+    "target_file": "backend/apps/predictive_analytics/views.py",
+    "note": "Expose model training, scoring, and history endpoints"
+  },
+  {
+    "pr_number": 66,
+    "phase": "Phase 07: Predictive ML",
+    "developer": "dev1",
+    "title": "Implement Machine Health Score",
+    "branch": "pr-066/implement-machine-health-score",
+    "commit": "feat(maintenance): calculate machine health score",
+    "target_file": "backend/apps/predictive_analytics/urls.py",
+    "note": "Register predictive maintenance API routes"
+  },
+  {
+    "pr_number": 67,
+    "phase": "Phase 07: Predictive ML",
+    "developer": "dev2",
+    "title": "Add Maintenance Recommendation Engine",
+    "branch": "pr-067/add-maintenance-recommendation-engine",
+    "commit": "feat(maintenance): generate maintenance recommendations",
+    "target_file": "backend/tests/test_39_predictive_alerts.py",
+    "note": "Verify high-risk predictions generate maintenance alerts"
+  },
+  {
+    "pr_number": 68,
+    "phase": "Phase 07: Predictive ML",
+    "developer": "dev2",
+    "title": "Implement Prediction History",
+    "branch": "pr-068/implement-prediction-history",
+    "commit": "feat(ml): track prediction history",
+    "target_file": "backend/tests/test_63_predictive_fleet.py",
+    "note": "Verify fleet-wide predictive maintenance scoring"
+  },
+  {
+    "pr_number": 69,
+    "phase": "Phase 07: Predictive ML",
+    "developer": "dev2",
+    "title": "Implement ML Model Version Management",
+    "branch": "pr-069/implement-ml-model-version-management",
+    "commit": "feat(ml): manage model versions",
+    "target_file": "backend/tests/test_38_ml_xgboost_evaluation.py",
+    "note": "Verify XGBoost training and offline evaluation plot generation"
+  },
+  {
+    "pr_number": 70,
+    "phase": "Phase 07: Predictive ML",
+    "developer": "dev2",
+    "title": "Build Predictive Maintenance Dashboard",
+    "branch": "pr-070/build-predictive-maintenance-dashboard",
+    "commit": "feat(dashboard): add predictive maintenance dashboard",
+    "target_file": "frontend/src/features/predictive/PredictiveMaintenancePage.tsx",
+    "note": "Build ML training, fleet scoring, and disclaimer UI"
+  },
+  {
+    "pr_number": 71,
+    "phase": "Phase 08: Maintenance & Downtime",
+    "developer": "dev1",
+    "title": "Implement Maintenance Request Management",
+    "branch": "pr-071/implement-maintenance-request-management",
+    "commit": "feat(maintenance): create maintenance requests",
+    "target_file": "backend/apps/maintenance/models.py",
+    "note": "Model MaintenanceRequest, WorkOrder, MaintenanceRecord, FailureRecord"
+  },
+  {
+    "pr_number": 72,
+    "phase": "Phase 08: Maintenance & Downtime",
+    "developer": "dev1",
+    "title": "Implement Maintenance Work Orders",
+    "branch": "pr-072/implement-maintenance-work-orders",
+    "commit": "feat(maintenance): implement work orders",
+    "target_file": "backend/apps/maintenance/views.py",
+    "note": "Expose maintenance work order lifecycle and completion endpoints"
+  },
+  {
+    "pr_number": 73,
+    "phase": "Phase 08: Maintenance & Downtime",
+    "developer": "dev1",
+    "title": "Add Technician Assignment",
+    "branch": "pr-073/add-technician-assignment",
+    "commit": "feat(maintenance): manage technician assignments",
+    "target_file": "backend/apps/maintenance/urls.py",
+    "note": "Register maintenance requests, work orders, and failure routes"
+  },
+  {
+    "pr_number": 74,
+    "phase": "Phase 08: Maintenance & Downtime",
+    "developer": "dev1",
+    "title": "Implement Preventive Maintenance Scheduling",
+    "branch": "pr-074/implement-preventive-maintenance-schedulin",
+    "commit": "feat(maintenance): schedule preventive maintenance",
+    "target_file": "backend/tests/test_14_maintenance_work_orders.py",
+    "note": "Verify work order creation and completion record logging"
+  },
+  {
+    "pr_number": 75,
+    "phase": "Phase 08: Maintenance & Downtime",
+    "developer": "dev2",
+    "title": "Add Maintenance Activity History",
+    "branch": "pr-075/add-maintenance-activity-history",
+    "commit": "feat(maintenance): track maintenance history",
+    "target_file": "backend/tests/test_45_failure_maintenance_records.py",
+    "note": "Verify failure and maintenance activity history endpoints"
+  },
+  {
+    "pr_number": 76,
+    "phase": "Phase 08: Maintenance & Downtime",
+    "developer": "dev1",
+    "title": "Implement Downtime Record Management",
+    "branch": "pr-076/implement-downtime-record-management",
+    "commit": "feat(downtime): implement downtime records",
+    "target_file": "backend/apps/downtime/models.py",
+    "note": "Model DowntimeRecord with auto-duration and DowntimePrediction"
+  },
+  {
+    "pr_number": 77,
+    "phase": "Phase 08: Maintenance & Downtime",
+    "developer": "dev1",
+    "title": "Add Downtime Classification",
+    "branch": "pr-077/add-downtime-classification",
+    "commit": "feat(downtime): classify downtime incidents",
+    "target_file": "backend/apps/downtime/views.py",
+    "note": "Expose downtime CRUD, summary, and ML prediction endpoints"
+  },
+  {
+    "pr_number": 78,
+    "phase": "Phase 08: Maintenance & Downtime",
+    "developer": "dev2",
+    "title": "Implement Downtime Analytics",
+    "branch": "pr-078/implement-downtime-analytics",
+    "commit": "feat(analytics): implement downtime analysis",
+    "target_file": "backend/tests/test_43_downtime_summary.py",
+    "note": "Verify downtime summary aggregation by root cause"
+  },
+  {
+    "pr_number": 79,
+    "phase": "Phase 08: Maintenance & Downtime",
+    "developer": "dev2",
+    "title": "Train Downtime Prediction Model",
+    "branch": "pr-079/train-downtime-prediction-model",
+    "commit": "feat(ml): train downtime prediction model",
+    "target_file": "backend/tests/test_13_downtime_prediction.py",
+    "note": "Verify downtime duration calculation and ML risk scoring"
+  },
+  {
+    "pr_number": 80,
+    "phase": "Phase 08: Maintenance & Downtime",
+    "developer": "dev2",
+    "title": "Build Maintenance and Downtime Dashboard",
+    "branch": "pr-080/build-maintenance-and-downtime-dashboard",
+    "commit": "feat(dashboard): add maintenance and downtime dashboard",
+    "target_file": "frontend/src/features/downtime/DowntimeAnalysisPage.tsx",
+    "note": "Build downtime root cause charts and risk prediction UI"
+  },
+  {
+    "pr_number": 81,
+    "phase": "Phase 09: Quality Control",
+    "developer": "dev1",
+    "title": "Implement Product Inspection Management",
+    "branch": "pr-081/implement-product-inspection-management",
+    "commit": "feat(quality): implement product inspections",
+    "target_file": "backend/apps/quality/views.py",
+    "note": "Expose product, inspection, defect, and approval endpoints"
+  },
+  {
+    "pr_number": 82,
+    "phase": "Phase 09: Quality Control",
+    "developer": "dev1",
+    "title": "Add Quality Inspection Scheduling",
+    "branch": "pr-082/add-quality-inspection-scheduling",
+    "commit": "feat(quality): schedule quality inspections",
+    "target_file": "backend/apps/quality/urls.py",
+    "note": "Register quality control API routes"
+  },
+  {
+    "pr_number": 83,
+    "phase": "Phase 09: Quality Control",
+    "developer": "dev1",
+    "title": "Implement Defect Category Management",
+    "branch": "pr-083/implement-defect-category-management",
+    "commit": "feat(quality): manage defect categories",
+    "target_file": "backend/tests/test_41_quality_defects_summary.py",
+    "note": "Verify defect categorization and summary aggregation"
+  },
+  {
+    "pr_number": 84,
+    "phase": "Phase 09: Quality Control",
+    "developer": "dev2",
+    "title": "Implement Defect Recording",
+    "branch": "pr-084/implement-defect-recording",
+    "commit": "feat(quality): record product defects",
+    "target_file": "backend/tests/test_42_quality_rbac.py",
+    "note": "Verify Quality Inspector RBAC isolation"
+  },
+  {
+    "pr_number": 85,
+    "phase": "Phase 09: Quality Control",
+    "developer": "dev2",
+    "title": "Add Accepted and Rejected Quantity Tracking",
+    "branch": "pr-085/add-accepted-and-rejected-quantity-trackin",
+    "commit": "feat(quality): track inspection outcomes",
+    "target_file": "backend/tests/test_12_quality_inspections.py",
+    "note": "Verify accepted/rejected bounds and defect rate calculation"
+  },
+  {
+    "pr_number": 86,
+    "phase": "Phase 09: Quality Control",
+    "developer": "dev2",
+    "title": "Implement Defect Rate Calculations",
+    "branch": "pr-086/implement-defect-rate-calculations",
+    "commit": "feat(analytics): calculate quality metrics",
+    "target_file": "frontend/src/__tests__/QualityAnalysisPage.test.tsx",
+    "note": "Verify defect rate and first-pass yield rendering"
+  },
+  {
+    "pr_number": 87,
+    "phase": "Phase 09: Quality Control",
+    "developer": "dev2",
+    "title": "Implement Quality Trend Analytics",
+    "branch": "pr-087/implement-quality-trend-analytics",
+    "commit": "feat(analytics): analyze quality trends",
+    "target_file": "frontend/src/__tests__/QualityApprovalButton.test.tsx",
+    "note": "Verify inspection approval button interaction"
+  },
+  {
+    "pr_number": 88,
+    "phase": "Phase 09: Quality Control",
+    "developer": "dev2",
+    "title": "Build Quality Control Dashboard",
+    "branch": "pr-088/build-quality-control-dashboard",
+    "commit": "feat(dashboard): add quality control dashboard",
+    "target_file": "frontend/src/features/quality/QualityAnalysisPage.tsx",
+    "note": "Build quality KPIs, defect pie chart, and approval UI"
+  },
+  {
+    "pr_number": 89,
+    "phase": "Phase 09: Quality Control",
+    "developer": "dev1",
+    "title": "Implement Quality Approval Workflow",
+    "branch": "pr-089/implement-quality-approval-workflow",
+    "commit": "feat(quality): implement inspection approval workflow",
+    "target_file": "backend/tests/test_65_quality_invalid_approval.py",
+    "note": "Verify invalid quality approval decision rejection"
+  },
+  {
+    "pr_number": 90,
+    "phase": "Phase 09: Quality Control",
+    "developer": "dev2",
+    "title": "Add Quality Module Tests",
+    "branch": "pr-090/add-quality-module-tests",
+    "commit": "test(quality): cover quality management workflows",
+    "target_file": "frontend/e2e/09_quality_inspections.spec.ts",
+    "note": "Add Playwright E2E spec for quality inspection workflow"
+  },
+  {
+    "pr_number": 91,
+    "phase": "Phase 10: Cost & Energy",
+    "developer": "dev1",
+    "title": "Implement Raw Material Cost Management",
+    "branch": "pr-091/implement-raw-material-cost-management",
+    "commit": "feat(costs): manage raw material expenses",
+    "target_file": "backend/apps/cost_analysis/models.py",
+    "note": "Model ProductionCost and EnergyConsumption"
+  },
+  {
+    "pr_number": 92,
+    "phase": "Phase 10: Cost & Energy",
+    "developer": "dev1",
+    "title": "Add Labor Cost Tracking",
+    "branch": "pr-092/add-labor-cost-tracking",
+    "commit": "feat(costs): track manufacturing labor costs",
+    "target_file": "backend/apps/cost_analysis/views.py",
+    "note": "Expose cost records, energy consumption, and summary APIs"
+  },
+  {
+    "pr_number": 93,
+    "phase": "Phase 10: Cost & Energy",
+    "developer": "dev1",
+    "title": "Implement Machine Operating Cost Tracking",
+    "branch": "pr-093/implement-machine-operating-cost-tracking",
+    "commit": "feat(costs): track machine operating costs",
+    "target_file": "backend/apps/cost_analysis/urls.py",
+    "note": "Register cost analysis and energy routes"
+  },
+  {
+    "pr_number": 94,
+    "phase": "Phase 10: Cost & Energy",
+    "developer": "dev1",
+    "title": "Add Energy Consumption Cost Analysis",
+    "branch": "pr-094/add-energy-consumption-cost-analysis",
+    "commit": "feat(costs): analyze energy consumption costs",
+    "target_file": "backend/tests/test_40_energy_consumption.py",
+    "note": "Verify kWh energy cost calculation"
+  },
+  {
+    "pr_number": 95,
+    "phase": "Phase 10: Cost & Energy",
+    "developer": "dev1",
+    "title": "Implement Manufacturing Overhead Management",
+    "branch": "pr-095/implement-manufacturing-overhead-managemen",
+    "commit": "feat(costs): manage manufacturing overhead",
+    "target_file": "backend/tests/test_11_cost_analysis.py",
+    "note": "Verify unit cost and actual vs estimated variance"
+  },
+  {
+    "pr_number": 96,
+    "phase": "Phase 10: Cost & Energy",
+    "developer": "dev2",
+    "title": "Implement Production Cost Per Unit",
+    "branch": "pr-096/implement-production-cost-per-unit",
+    "commit": "feat(analytics): calculate production unit cost",
+    "target_file": "frontend/src/__tests__/CostAnalysisPage.test.tsx",
+    "note": "Verify CostAnalysisPage summary rendering"
+  },
+  {
+    "pr_number": 97,
+    "phase": "Phase 10: Cost & Energy",
+    "developer": "dev2",
+    "title": "Add Actual Versus Estimated Cost Analysis",
+    "branch": "pr-097/add-actual-versus-estimated-cost-analysis",
+    "commit": "feat(analytics): compare production costs",
+    "target_file": "frontend/src/components/charts/AnalyticsCharts.tsx",
+    "note": "Provide reusable Recharts bar, line, and pie components"
+  },
+  {
+    "pr_number": 98,
+    "phase": "Phase 10: Cost & Energy",
+    "developer": "dev2",
+    "title": "Build Cost Analysis Dashboard",
+    "branch": "pr-098/build-cost-analysis-dashboard",
+    "commit": "feat(dashboard): add production cost analytics",
+    "target_file": "frontend/src/features/cost/CostAnalysisPage.tsx",
+    "note": "Build cost variance charts and expense recording modal"
+  },
+  {
+    "pr_number": 99,
+    "phase": "Phase 10: Cost & Energy",
+    "developer": "dev2",
+    "title": "Implement Energy Efficiency Analytics",
+    "branch": "pr-099/implement-energy-efficiency-analytics",
+    "commit": "feat(analytics): implement energy efficiency analysis",
+    "target_file": "backend/tests/test_62_sensor_energy_accumulation.py",
+    "note": "Verify energy meter sensor kWh accumulation"
+  },
+  {
+    "pr_number": 100,
+    "phase": "Phase 10: Cost & Energy",
+    "developer": "dev2",
+    "title": "Add Cost and Energy Reporting",
+    "branch": "pr-100/add-cost-and-energy-reporting",
+    "commit": "feat(reporting): add cost and energy reports",
+    "target_file": "frontend/e2e/08_cost_analysis.spec.ts",
+    "note": "Add Playwright E2E spec for cost analysis dashboard"
+  },
+  {
+    "pr_number": 101,
+    "phase": "Phase 11: Reporting & Audit",
+    "developer": "dev1",
+    "title": "Implement Centralized Notification System",
+    "branch": "pr-101/implement-centralized-notification-system",
+    "commit": "feat(notifications): implement notification system",
+    "target_file": "backend/apps/notifications/models.py",
+    "note": "Model Notification with severity, category, and factory scope"
+  },
+  {
+    "pr_number": 102,
+    "phase": "Phase 11: Reporting & Audit",
+    "developer": "dev1",
+    "title": "Add Critical Machine Alert Notifications",
+    "branch": "pr-102/add-critical-machine-alert-notifications",
+    "commit": "feat(notifications): alert on machine abnormalities",
+    "target_file": "backend/apps/notifications/views.py",
+    "note": "Broadcast alerts over Channels and mark-read endpoints"
+  },
+  {
+    "pr_number": 103,
+    "phase": "Phase 11: Reporting & Audit",
+    "developer": "dev1",
+    "title": "Add Maintenance Reminder Notifications",
+    "branch": "pr-103/add-maintenance-reminder-notifications",
+    "commit": "feat(notifications): add maintenance reminders",
+    "target_file": "backend/apps/notifications/consumers.py",
+    "note": "Implement NotificationConsumer WebSocket handler"
+  },
+  {
+    "pr_number": 104,
+    "phase": "Phase 11: Reporting & Audit",
+    "developer": "dev1",
+    "title": "Implement Production Delay Notifications",
+    "branch": "pr-104/implement-production-delay-notifications",
+    "commit": "feat(notifications): alert on production delays",
+    "target_file": "backend/tests/test_49_notifications_bulk.py",
+    "note": "Verify bulk mark-all-read and unauthenticated rejection"
+  },
+  {
+    "pr_number": 105,
+    "phase": "Phase 11: Reporting & Audit",
+    "developer": "dev2",
+    "title": "Implement Audit Logging",
+    "branch": "pr-105/implement-audit-logging",
+    "commit": "feat(audit): implement application audit logs",
+    "target_file": "frontend/src/features/admin/AdminPage.tsx",
+    "note": "Build user management, RBAC assignment, and audit log viewer"
+  },
+  {
+    "pr_number": 106,
+    "phase": "Phase 11: Reporting & Audit",
+    "developer": "dev1",
+    "title": "Add CSV Report Export",
+    "branch": "pr-106/add-csv-report-export",
+    "commit": "feat(reporting): implement csv exports",
+    "target_file": "backend/apps/reporting/services.py",
+    "note": "Build executive dashboard aggregation and CSV/Excel/PDF exports"
+  },
+  {
+    "pr_number": 107,
+    "phase": "Phase 11: Reporting & Audit",
+    "developer": "dev1",
+    "title": "Add Excel Report Export",
+    "branch": "pr-107/add-excel-report-export",
+    "commit": "feat(reporting): implement excel exports",
+    "target_file": "backend/apps/reporting/views.py",
+    "note": "Expose executive dashboard, report preview, and export views"
+  },
+  {
+    "pr_number": 108,
+    "phase": "Phase 11: Reporting & Audit",
+    "developer": "dev1",
+    "title": "Add PDF Report Generation",
+    "branch": "pr-108/add-pdf-report-generation",
+    "commit": "feat(reporting): generate pdf reports",
+    "target_file": "backend/tests/test_15_reporting_exports.py",
+    "note": "Verify CSV, Excel (.xlsx), and PDF report generation"
+  },
+  {
+    "pr_number": 109,
+    "phase": "Phase 11: Reporting & Audit",
+    "developer": "dev2",
+    "title": "Implement Centralized Reporting Dashboard",
+    "branch": "pr-109/implement-centralized-reporting-dashboard",
+    "commit": "feat(reporting): build centralized reporting dashboard",
+    "target_file": "frontend/src/features/reporting/ReportsPage.tsx",
+    "note": "Build BI report selector, preview table, and export buttons"
+  },
+  {
+    "pr_number": 110,
+    "phase": "Phase 11: Reporting & Audit",
+    "developer": "dev2",
+    "title": "Add Notification and Reporting Tests",
+    "branch": "pr-110/add-notification-and-reporting-tests",
+    "commit": "test(reporting): cover notifications and report generation",
+    "target_file": "backend/tests/test_46_all_report_types.py",
+    "note": "Verify all 9 BI report datasets via preview endpoint"
+  },
+  {
+    "pr_number": 111,
+    "phase": "Phase 12: Security & Delivery",
+    "developer": "dev1",
+    "title": "Implement API Rate Limiting",
+    "branch": "pr-111/implement-api-rate-limiting",
+    "commit": "feat(security): implement api rate limiting",
+    "target_file": "backend/apps/core/exceptions.py",
+    "note": "Centralize domain exceptions and structured error responses"
+  },
+  {
+    "pr_number": 112,
+    "phase": "Phase 12: Security & Delivery",
+    "developer": "dev1",
+    "title": "Strengthen Backend Input Validation",
+    "branch": "pr-112/strengthen-backend-input-validation",
+    "commit": "fix(security): strengthen backend input validation",
+    "target_file": "backend/tests/test_56_security_unauth.py",
+    "note": "Verify 401 enforcement across all protected API endpoints"
+  },
+  {
+    "pr_number": 113,
+    "phase": "Phase 12: Security & Delivery",
+    "developer": "dev1",
+    "title": "Improve Database Query Performance",
+    "branch": "pr-113/improve-database-query-performance",
+    "commit": "perf(database): optimize application queries",
+    "target_file": "backend/apps/core/pagination.py",
+    "note": "Configure bounded standard page-size pagination"
+  },
+  {
+    "pr_number": 114,
+    "phase": "Phase 12: Security & Delivery",
+    "developer": "dev1",
+    "title": "Implement Redis Caching",
+    "branch": "pr-114/implement-redis-caching",
+    "commit": "perf(cache): implement redis caching",
+    "target_file": "backend/apps/core/middleware.py",
+    "note": "Log structured request latency and user context"
+  },
+  {
+    "pr_number": 115,
+    "phase": "Phase 12: Security & Delivery",
+    "developer": "dev1",
+    "title": "Optimize Background Task Processing",
+    "branch": "pr-115/optimize-background-task-processing",
+    "commit": "perf(tasks): optimize background processing",
+    "target_file": "backend/apps/sensors/tasks.py",
+    "note": "Run IoT simulation and fleet ML scoring via Celery tasks"
+  },
+  {
+    "pr_number": 116,
+    "phase": "Phase 12: Security & Delivery",
+    "developer": "dev2",
+    "title": "Add Comprehensive RBAC Regression Tests",
+    "branch": "pr-116/add-comprehensive-rbac-regression-tests",
+    "commit": "test(rbac): add authorization regression coverage",
+    "target_file": "frontend/src/__tests__/RBACAccessRestricted.test.tsx",
+    "note": "Verify frontend RBAC route restriction behavior"
+  },
+  {
+    "pr_number": 117,
+    "phase": "Phase 12: Security & Delivery",
+    "developer": "dev2",
+    "title": "Expand Automated Test Coverage",
+    "branch": "pr-117/expand-automated-test-coverage",
+    "commit": "test: expand application test coverage",
+    "target_file": "frontend/src/__tests__/SidebarRBAC.test.tsx",
+    "note": "Verify role-based sidebar navigation visibility"
+  },
+  {
+    "pr_number": 118,
+    "phase": "Phase 12: Security & Delivery",
+    "developer": "dev2",
+    "title": "Complete GitHub Actions CI Pipeline",
+    "branch": "pr-118/complete-github-actions-ci-pipeline",
+    "commit": "ci: complete application validation pipeline",
+    "target_file": "backend/pyproject.toml",
+    "note": "Configure Ruff, Black, and Pytest settings for CI"
+  },
+  {
+    "pr_number": 119,
+    "phase": "Phase 12: Security & Delivery",
+    "developer": "dev2",
+    "title": "Add Production Deployment Documentation",
+    "branch": "pr-119/add-production-deployment-documentation",
+    "commit": "docs: add production deployment guide",
+    "target_file": "docs/architecture.md",
+    "note": "Document system architecture, ASGI, Celery, and ML flow"
+  },
+  {
+    "pr_number": 120,
+    "phase": "Phase 12: Security & Delivery",
+    "developer": "dev2",
+    "title": "Complete Final Application Integration and Acceptance Tests",
+    "branch": "pr-120/complete-final-application-integration-and",
+    "commit": "test: complete manufacturing platform acceptance validation",
+    "target_file": "frontend/e2e/10_reports_export.spec.ts",
+    "note": "Verify end-to-end BI reporting and export workflow"
+  }
+]

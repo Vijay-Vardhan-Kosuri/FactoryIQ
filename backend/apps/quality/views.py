@@ -1,4 +1,5 @@
 """Quality control serializers, views, and URLs."""
+
 from django.db.models import Sum
 from django.utils import timezone
 from rest_framework import serializers, viewsets
@@ -6,15 +7,29 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from apps.authorization.permissions import FactoryScopeMixin, HasRBACPermission, get_accessible_factory_ids
+
+from apps.authorization.permissions import (
+    FactoryScopeMixin,
+    HasRBACPermission,
+    get_accessible_factory_ids,
+)
 from apps.core.exceptions import ServiceError
+
 from .models import DefectRecord, Product, ProductInspection, QualityReport
 
 
 class ProductSerializer(serializers.ModelSerializer):
     class Meta:
         model = Product
-        fields = ["id", "sku", "name", "category", "unit_price", "target_defect_rate_pct", "created_at"]
+        fields = [
+            "id",
+            "sku",
+            "name",
+            "category",
+            "unit_price",
+            "target_defect_rate_pct",
+            "created_at",
+        ]
 
 
 class DefectRecordSerializer(serializers.ModelSerializer):
@@ -24,9 +39,19 @@ class DefectRecordSerializer(serializers.ModelSerializer):
     class Meta:
         model = DefectRecord
         fields = [
-            "id", "inspection", "factory", "factory_name", "product", "product_name",
-            "category", "severity", "quantity", "description", "root_cause",
-            "corrective_action", "created_at",
+            "id",
+            "inspection",
+            "factory",
+            "factory_name",
+            "product",
+            "product_name",
+            "category",
+            "severity",
+            "quantity",
+            "description",
+            "root_cause",
+            "corrective_action",
+            "created_at",
         ]
 
 
@@ -41,11 +66,28 @@ class ProductInspectionSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProductInspection
         fields = [
-            "id", "inspection_code", "product", "product_name", "production_order",
-            "factory", "factory_name", "production_line", "line_name",
-            "inspector", "inspector_email", "inspected_units", "accepted_units",
-            "rejected_units", "rework_units", "defect_rate_pct", "first_pass_yield_pct",
-            "approval_status", "scheduled_at", "completed_at", "notes", "created_at",
+            "id",
+            "inspection_code",
+            "product",
+            "product_name",
+            "production_order",
+            "factory",
+            "factory_name",
+            "production_line",
+            "line_name",
+            "inspector",
+            "inspector_email",
+            "inspected_units",
+            "accepted_units",
+            "rejected_units",
+            "rework_units",
+            "defect_rate_pct",
+            "first_pass_yield_pct",
+            "approval_status",
+            "scheduled_at",
+            "completed_at",
+            "notes",
+            "created_at",
         ]
 
     def validate(self, attrs):
@@ -53,19 +95,32 @@ class ProductInspectionSerializer(serializers.ModelSerializer):
         accepted = attrs.get("accepted_units", getattr(self.instance, "accepted_units", 0))
         rejected = attrs.get("rejected_units", getattr(self.instance, "rejected_units", 0))
         if accepted + rejected > inspected:
-            raise serializers.ValidationError("Accepted + rejected units cannot exceed inspected units.")
+            raise serializers.ValidationError(
+                "Accepted + rejected units cannot exceed inspected units."
+            )
         return attrs
 
 
 class QualityReportSerializer(serializers.ModelSerializer):
-    factory_name = serializers.CharField(source="factory.name", read_only=True, default="All Factories")
+    factory_name = serializers.CharField(
+        source="factory.name", read_only=True, default="All Factories"
+    )
 
     class Meta:
         model = QualityReport
         fields = [
-            "id", "title", "factory", "factory_name", "report_date",
-            "total_inspected", "total_accepted", "total_rejected",
-            "defect_rate_pct", "first_pass_yield_pct", "summary", "created_at",
+            "id",
+            "title",
+            "factory",
+            "factory_name",
+            "report_date",
+            "total_inspected",
+            "total_accepted",
+            "total_rejected",
+            "defect_rate_pct",
+            "first_pass_yield_pct",
+            "summary",
+            "created_at",
         ]
 
 
@@ -85,7 +140,9 @@ class ProductViewSet(viewsets.ModelViewSet):
 
 
 class ProductInspectionViewSet(FactoryScopeMixin, viewsets.ModelViewSet):
-    queryset = ProductInspection.objects.select_related("product", "factory", "production_line", "inspector").all()
+    queryset = ProductInspection.objects.select_related(
+        "product", "factory", "production_line", "inspector"
+    ).all()
     serializer_class = ProductInspectionSerializer
     permission_classes = [IsAuthenticated, HasRBACPermission]
     permission_map = {
@@ -165,14 +222,17 @@ class QualitySummaryView(APIView):
         rework = agg.get("rework") or 0
 
         defect_pct = round((rejected / inspected) * 100.0, 2) if inspected > 0 else 0.0
-        fpy_pct = round((max(accepted - rework, 0) / inspected) * 100.0, 2) if inspected > 0 else 0.0
+        fpy_pct = (
+            round((max(accepted - rework, 0) / inspected) * 100.0, 2) if inspected > 0 else 0.0
+        )
 
         by_category = list(
             def_qs.values("category").annotate(count=Sum("quantity")).order_by("-count")
         )
         by_factory = list(
-            insp_qs.values("factory__name")
-            .annotate(inspected=Sum("inspected_units"), rejected=Sum("rejected_units"))
+            insp_qs.values("factory__name").annotate(
+                inspected=Sum("inspected_units"), rejected=Sum("rejected_units")
+            )
         )
 
         return Response(
@@ -189,7 +249,9 @@ class QualitySummaryView(APIView):
                         "factory": row["factory__name"],
                         "inspected": row["inspected"] or 0,
                         "rejected": row["rejected"] or 0,
-                        "defect_rate_pct": round(((row["rejected"] or 0) / max(row["inspected"] or 1, 1)) * 100.0, 2),
+                        "defect_rate_pct": round(
+                            ((row["rejected"] or 0) / max(row["inspected"] or 1, 1)) * 100.0, 2
+                        ),
                     }
                     for row in by_factory
                 ],

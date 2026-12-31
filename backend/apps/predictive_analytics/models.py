@@ -1,7 +1,9 @@
 """MLModelVersion and PredictiveMaintenanceResult models."""
+
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
+
 from apps.core.models import TimeStampedModel
 
 
@@ -22,7 +24,9 @@ class MLModelVersion(TimeStampedModel):
     name = models.CharField(max_length=120)
     version = models.CharField(max_length=40, db_index=True)
     algorithm = models.CharField(max_length=40, choices=ALGO_CHOICES, default="xgboost")
-    task_type = models.CharField(max_length=40, choices=TASK_CHOICES, default="failure_prediction", db_index=True)
+    task_type = models.CharField(
+        max_length=40, choices=TASK_CHOICES, default="failure_prediction", db_index=True
+    )
     artifact_path = models.CharField(max_length=300)
     accuracy = models.FloatField(default=0.0)
     precision = models.FloatField(default=0.0)
@@ -59,7 +63,9 @@ class PredictiveMaintenanceResult(TimeStampedModel):
         ("immediate", "Immediate"),
     ]
 
-    machine = models.ForeignKey("machines.Machine", on_delete=models.CASCADE, related_name="predictions")
+    machine = models.ForeignKey(
+        "machines.Machine", on_delete=models.CASCADE, related_name="predictions"
+    )
     model_version = models.ForeignKey(
         MLModelVersion, on_delete=models.SET_NULL, null=True, blank=True, related_name="predictions"
     )
@@ -68,7 +74,9 @@ class PredictiveMaintenanceResult(TimeStampedModel):
     risk_level = models.CharField(max_length=20, choices=RISK_CHOICES, db_index=True)
     estimated_rul_hours = models.FloatField(null=True, blank=True)
     confidence_score = models.FloatField(default=0.8)
-    recommended_priority = models.CharField(max_length=20, choices=PRIORITY_CHOICES, default="routine")
+    recommended_priority = models.CharField(
+        max_length=20, choices=PRIORITY_CHOICES, default="routine"
+    )
     recommendation_text = models.TextField()
     supporting_indicators = models.JSONField(default=dict)
     is_simulated_data = models.BooleanField(default=True)

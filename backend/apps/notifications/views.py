@@ -1,4 +1,5 @@
 """Notification service, serializers, views, and URLs."""
+
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
 from django.db.models import Q
@@ -6,14 +7,21 @@ from rest_framework import serializers, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
-from django.urls import include, path
-from rest_framework.routers import DefaultRouter
+
 from .models import Notification
 
 
 class NotificationService:
     @staticmethod
-    def create_alert(title: str, message: str, severity: str = "warning", category: str = "system", factory=None, recipient=None, metadata=None) -> Notification:
+    def create_alert(
+        title: str,
+        message: str,
+        severity: str = "warning",
+        category: str = "system",
+        factory=None,
+        recipient=None,
+        metadata=None,
+    ) -> Notification:
         notif = Notification.objects.create(
             title=title,
             message=message,
@@ -48,7 +56,18 @@ class NotificationService:
 class NotificationSerializer(serializers.ModelSerializer):
     class Meta:
         model = Notification
-        fields = ["id", "recipient", "factory", "title", "message", "severity", "category", "is_read", "metadata", "created_at"]
+        fields = [
+            "id",
+            "recipient",
+            "factory",
+            "title",
+            "message",
+            "severity",
+            "category",
+            "is_read",
+            "metadata",
+            "created_at",
+        ]
 
 
 class NotificationViewSet(viewsets.ModelViewSet):
@@ -57,7 +76,9 @@ class NotificationViewSet(viewsets.ModelViewSet):
     filterset_fields = ["severity", "category", "is_read"]
 
     def get_queryset(self):
-        return Notification.objects.filter(Q(recipient=self.request.user) | Q(recipient__isnull=True))
+        return Notification.objects.filter(
+            Q(recipient=self.request.user) | Q(recipient__isnull=True)
+        )
 
     @action(detail=True, methods=["post"], url_path="mark-read")
     def mark_read(self, request, pk=None):

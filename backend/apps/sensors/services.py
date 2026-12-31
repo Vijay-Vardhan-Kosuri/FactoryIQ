@@ -1,13 +1,17 @@
 """Sensor ingestion, threshold validation, IoT simulator, and WebSocket broadcast."""
+
 import logging
 import math
 import random
+
 from asgiref.sync import async_to_sync
 from channels.layers import get_channel_layer
 from django.db import transaction
 from django.utils import timezone
+
 from apps.core.exceptions import ServiceError
 from apps.notifications.views import NotificationService
+
 from .models import MachineSensor, SensorReading
 
 logger = logging.getLogger("apps.sensors")
@@ -25,10 +29,22 @@ class SensorIngestionService:
         is_simulated: bool = False,
         recorded_at=None,
     ) -> SensorReading:
-        if value is None or isinstance(value, bool) or not isinstance(value, (int, float)) or math.isnan(value) or math.isinf(value):
-            raise ServiceError("Sensor reading value must be a finite number.", "invalid_sensor_value", 400)
+        if (
+            value is None
+            or isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or math.isnan(value)
+            or math.isinf(value)
+        ):
+            raise ServiceError(
+                "Sensor reading value must be a finite number.", "invalid_sensor_value", 400
+            )
 
-        sensor = MachineSensor.objects.select_related("machine", "factory").filter(sensor_code=sensor_code).first()
+        sensor = (
+            MachineSensor.objects.select_related("machine", "factory")
+            .filter(sensor_code=sensor_code)
+            .first()
+        )
         if not sensor:
             raise ServiceError(f"Unknown sensor code '{sensor_code}'.", "sensor_not_found", 404)
 
@@ -62,7 +78,9 @@ class SensorIngestionService:
             machine.pressure = reading.value
             update_fields.append("pressure")
         elif sensor.sensor_type == MachineSensor.TYPE_ENERGY:
-            machine.energy_consumption_kwh = round(machine.energy_consumption_kwh + max(reading.value, 0.0), 3)
+            machine.energy_consumption_kwh = round(
+                machine.energy_consumption_kwh + max(reading.value, 0.0), 3
+            )
             update_fields.append("energy_consumption_kwh")
         machine.save(update_fields=update_fields)
 
@@ -76,7 +94,11 @@ class SensorIngestionService:
                 severity="critical",
                 category="sensor_alert",
                 factory=sensor.factory,
-                metadata={"sensor_code": sensor.sensor_code, "machine_code": machine.machine_code, "value": reading.value},
+                metadata={
+                    "sensor_code": sensor.sensor_code,
+                    "machine_code": machine.machine_code,
+                    "value": reading.value,
+                },
             )
 
         SensorIngestionService.broadcast_reading(

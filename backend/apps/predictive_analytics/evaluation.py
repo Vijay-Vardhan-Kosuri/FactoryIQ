@@ -1,11 +1,14 @@
 """Offline ML model evaluation and diagnostic visualization using Matplotlib and Seaborn."""
+
 from pathlib import Path
+
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import seaborn as sns
-from sklearn.metrics import confusion_matrix, roc_curve, auc
+from sklearn.metrics import auc, confusion_matrix, roc_curve
 
 
 def generate_evaluation_plots(
@@ -25,7 +28,15 @@ def generate_evaluation_plots(
     # 1. Confusion Matrix
     cm = confusion_matrix(y_true, y_pred)
     fig, ax = plt.subplots(figsize=(5, 4))
-    sns.heatmap(cm, annot=True, fmt="d", cmap="Blues", ax=ax, xticklabels=["Healthy", "Failure"], yticklabels=["Healthy", "Failure"])
+    sns.heatmap(
+        cm,
+        annot=True,
+        fmt="d",
+        cmap="Blues",
+        ax=ax,
+        xticklabels=["Healthy", "Failure"],
+        yticklabels=["Healthy", "Failure"],
+    )
     ax.set_title("Equipment Failure Confusion Matrix")
     ax.set_xlabel("Predicted")
     ax.set_ylabel("Actual")
