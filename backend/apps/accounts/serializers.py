@@ -171,3 +171,5 @@ class UserActivitySerializer(serializers.ModelSerializer):
             "ip_address",
             "created_at",
         ]
+
+# [PR-012] Add registration and user profile serializers
