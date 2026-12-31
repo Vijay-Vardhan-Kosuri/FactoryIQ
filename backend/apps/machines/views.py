@@ -85,3 +85,5 @@ class MachineViewSet(FactoryScopeMixin, viewsets.ModelViewSet):
             {"from": old_status, "to": new_status},
         )
         return Response(MachineSerializer(machine).data)
+
+# [PR-043] Expose machine CRUD, status transitions, and OEE endpoints
