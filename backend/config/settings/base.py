@@ -193,3 +193,5 @@ LOGGING = {
         },
     },
 }
+
+# [PR-005] Centralize environment-driven Django, JWT, Celery, and MQTT settings
