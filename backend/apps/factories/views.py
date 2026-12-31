@@ -135,3 +135,5 @@ class OperatorViewSet(FactoryScopeMixin, viewsets.ModelViewSet):
 
     def get_queryset(self):
         return self.filter_by_factory_scope(super().get_queryset())
+
+# [PR-031] Expose factory, department, line, shift, and operator APIs
