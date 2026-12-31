@@ -176,3 +176,5 @@ class ProductionService:
                 for row in shift_wise
             ],
         }
+
+# [PR-036] Record production output, auto-complete orders, and broadcast WS
