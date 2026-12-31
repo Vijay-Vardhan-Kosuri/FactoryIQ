@@ -120,3 +120,5 @@ class SensorIngestView(APIView):
         serializer.is_valid(raise_exception=True)
         reading = SensorIngestionService.ingest_reading(**serializer.validated_data)
         return Response(SensorReadingSerializer(reading).data, status=status.HTTP_201_CREATED)
+
+# [PR-052] Expose sensor device CRUD, readings, ingest, and simulator APIs
