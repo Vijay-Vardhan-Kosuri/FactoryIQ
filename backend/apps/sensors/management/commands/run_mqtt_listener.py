@@ -35,3 +35,5 @@ class Command(BaseCommand):
         client.on_message = on_message
         client.connect(settings.MQTT_BROKER_HOST, settings.MQTT_BROKER_PORT, 60)
         client.loop_forever()
+
+# [PR-056] Add MQTT subscriber listener management command
