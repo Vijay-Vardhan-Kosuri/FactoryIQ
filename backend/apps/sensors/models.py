@@ -74,3 +74,5 @@ class SensorReading(TimeStampedModel):
             models.Index(fields=["machine", "recorded_at"]),
             models.Index(fields=["is_anomaly", "recorded_at"]),
         ]
+
+# [PR-051] Model MachineSensor and timestamped SensorReading
