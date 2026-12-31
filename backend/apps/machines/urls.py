@@ -11,3 +11,5 @@ router.register("", MachineViewSet, basename="machines")
 urlpatterns = [
     path("", include(router.urls)),
 ]
+
+# [PR-044] Register machine analytics and status routes
