@@ -236,3 +236,5 @@ class RBACService:
             target_id=str(assignment.id),
             details={"target_user": assignment.user.email, "role": assignment.role.code},
         )
+
+# [PR-022] Seed 7 enterprise roles and 25 module-level permissions
