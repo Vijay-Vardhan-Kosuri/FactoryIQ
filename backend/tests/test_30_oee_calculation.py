@@ -20,3 +20,5 @@ def test_oee_reflects_downtime_hours(factory_a, machine_a):
     oee = MachineAnalyticsService.calculate_oee(machine_a, days=1)
     assert oee["downtime_hours"] == 4.0
     assert oee["availability_pct"] < 100.0
+
+# [PR-046] Verify availability reduction from recorded downtime
