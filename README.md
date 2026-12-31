@@ -59,3 +59,5 @@ All demo accounts use password **`Demo@2026!`**:
 - **Frontend Tests**: `cd frontend && npm.cmd run test:coverage`
 - **E2E Tests**: `cd frontend && npm.cmd run test:e2e`
 - **CI Pipeline**: `.github/workflows/ci.yml` runs linting, formatting, Django checks, migration checks, PostgreSQL/Redis integration tests, coverage, Bandit security scan, TypeScript check, Vitest, and production build.
+
+<!-- [PR-001] Document repository layout and module boundaries -->
