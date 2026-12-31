@@ -92,3 +92,5 @@ class ProductionRecordSerializer(serializers.ModelSerializer):
             "notes",
         ]
         read_only_fields = ["factory", "production_line"]
+
+# [PR-034] Serialize production orders, targets, and completion percentage
