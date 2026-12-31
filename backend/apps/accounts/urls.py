@@ -33,3 +33,5 @@ urlpatterns = [
     ),
     path("", include(router.urls)),
 ]
+
+# [PR-018] Expose login history and activity tracking routes
