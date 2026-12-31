@@ -213,3 +213,5 @@ class UserManagementViewSet(viewsets.ModelViewSet):
     def activities(self, request):
         qs = UserActivity.objects.select_related("user").all()[:100]
         return Response(UserActivitySerializer(qs, many=True).data)
+
+# [PR-017] Add user activation toggle and management viewset
