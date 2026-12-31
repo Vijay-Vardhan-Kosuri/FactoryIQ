@@ -83,3 +83,5 @@ class FactoryScopeMixin:
         if not factory_ids:
             return queryset.none()
         return queryset.filter(**{f"{self.factory_field}__in": factory_ids})
+
+# [PR-023] Implement FactoryScopeMixin and RBAC permission checks
