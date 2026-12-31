@@ -106,3 +106,5 @@ class SystemConfigurationViewSet(viewsets.ModelViewSet):
             str(obj.id),
             {"key": obj.key},
         )
+
+# [PR-025] Expose RBAC role, assignment, and audit log endpoints
