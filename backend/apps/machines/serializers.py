@@ -36,3 +36,5 @@ class MachineSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         ]
+
+# [PR-042] Serialize machine categories, telemetry, and factory relations
