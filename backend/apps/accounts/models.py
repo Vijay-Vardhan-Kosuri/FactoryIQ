@@ -122,3 +122,5 @@ class PasswordResetToken(TimeStampedModel):
 
     def is_valid(self) -> bool:
         return not self.is_used and self.expires_at > timezone.now()
+
+# [PR-011] Define custom User model with lockout and employee metadata
