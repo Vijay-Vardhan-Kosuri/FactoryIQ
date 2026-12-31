@@ -73,3 +73,5 @@ class Machine(SoftDeleteModel):
 
     def __str__(self) -> str:
         return f"{self.machine_code} - {self.name}"
+
+# [PR-041] Model industrial Machine asset registry and telemetry snapshot
