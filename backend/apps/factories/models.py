@@ -171,3 +171,5 @@ class Operator(SoftDeleteModel):
 
     def __str__(self) -> str:
         return f"{self.employee_code} - {self.full_name}"
+
+# [PR-029] Model Factory, Department, ProductionLine, Shift, and Operator
