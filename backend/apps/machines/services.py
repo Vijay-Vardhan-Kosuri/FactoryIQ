@@ -71,3 +71,5 @@ class MachineAnalyticsService:
     @staticmethod
     def get_fleet_comparison(queryset, days: int = 30) -> list[dict]:
         return [MachineAnalyticsService.calculate_oee(m, days=days) for m in queryset[:50]]
+
+# [PR-045] Compute fleet utilization and OEE metrics from DB records
