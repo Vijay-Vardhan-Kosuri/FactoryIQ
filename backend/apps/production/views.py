@@ -138,3 +138,5 @@ class ProductionMonitoringSummaryView(APIView):
             factory_ids=factory_ids, factory_id=factory_id, line_id=line_id
         )
         return Response(data)
+
+# [PR-035] Provide order, target, output recording, and summary endpoints
