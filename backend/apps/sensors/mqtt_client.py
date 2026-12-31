@@ -39,3 +39,5 @@ def handle_mqtt_message(payload_bytes: bytes) -> None:
         source="mqtt",
         is_simulated=bool(data.get("is_simulated", False)),
     )
+
+# [PR-054] Implement Paho MQTT publish and message ingestion handler
