@@ -59,3 +59,5 @@ class SoftDeleteModel(TimeStampedModel):
         self.is_deleted = False
         self.deleted_at = None
         self.save(update_fields=["is_deleted", "deleted_at", "updated_at"])
+
+# [PR-006] Provide UUID timestamped and soft-delete base models
