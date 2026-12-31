@@ -52,3 +52,5 @@ export function getApiErrorMessage(err: unknown, fallback = "An unexpected error
   if (err instanceof Error) return err.message;
   return fallback;
 }
+
+// [PR-014] Configure Axios JWT bearer injection and refresh rotation
