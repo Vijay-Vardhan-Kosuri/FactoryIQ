@@ -142,3 +142,5 @@ class ProductionRecord(TimeStampedModel):
             models.Index(fields=["factory", "recorded_at"]),
             models.Index(fields=["production_line", "recorded_at"]),
         ]
+
+# [PR-033] Model ProductionOrder, ProductionTarget, and ProductionRecord
