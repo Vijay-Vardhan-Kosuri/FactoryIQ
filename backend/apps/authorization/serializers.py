@@ -84,3 +84,5 @@ class SystemConfigurationSerializer(serializers.ModelSerializer):
     class Meta:
         model = SystemConfiguration
         fields = ["id", "key", "value", "description", "is_sensitive", "updated_at"]
+
+# [PR-024] Serialize roles, permissions, and scoped role assignments
