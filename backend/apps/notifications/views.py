@@ -91,3 +91,5 @@ class NotificationViewSet(viewsets.ModelViewSet):
     def mark_all_read(self, request):
         self.get_queryset().filter(is_read=False).update(is_read=True)
         return Response({"detail": "All notifications marked as read."})
+
+# [PR-102] Broadcast alerts over Channels and mark-read endpoints
