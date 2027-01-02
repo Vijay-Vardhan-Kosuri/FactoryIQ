@@ -167,3 +167,5 @@ class FailureRecord(TimeStampedModel):
     class Meta:
         db_table = "maintenance_failure_records"
         ordering = ["-occurred_at"]
+
+# [PR-071] Model MaintenanceRequest, WorkOrder, MaintenanceRecord, FailureRecord
