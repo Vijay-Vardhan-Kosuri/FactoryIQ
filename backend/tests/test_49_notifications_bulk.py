@@ -15,3 +15,5 @@ def test_mark_all_notifications_read_and_unauth_denied(api_client, super_admin, 
 
     list_res = api_client.get("/api/v1/notifications/?is_read=false")
     assert list_res.data["count"] == 0
+
+# [PR-104] Verify bulk mark-all-read and unauthenticated rejection
