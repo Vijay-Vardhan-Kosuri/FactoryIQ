@@ -77,3 +77,5 @@ def generate_evaluation_plots(
         artifacts["feature_importance"] = str(fi_path)
 
     return artifacts
+
+# [PR-064] Generate confusion matrix, ROC curve, and feature importance plots
