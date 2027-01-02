@@ -35,3 +35,5 @@ def test_defect_record_and_quality_summary(api_client, quality_inspector, factor
     assert sum_res.status_code == 200
     assert sum_res.data["total_rejected"] == 8
     assert sum_res.data["defect_rate_pct"] == 8.0
+
+# [PR-083] Verify defect categorization and summary aggregation
