@@ -26,3 +26,5 @@ class RequestLoggingMiddleware:
             user_id,
         )
         return response
+
+# [PR-114] Log structured request latency and user context
