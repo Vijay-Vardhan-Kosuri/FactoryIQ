@@ -28,3 +28,5 @@ def test_maintenance_work_order_lifecycle(api_client, maintenance_engineer, fact
     )
     assert comp_res.status_code == 200
     assert comp_res.data["status"] == "completed"
+
+# [PR-074] Verify work order creation and completion record logging
