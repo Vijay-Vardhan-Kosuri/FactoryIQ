@@ -13,3 +13,5 @@ urlpatterns = [
     path("summary/", CostSummaryView.as_view(), name="cost-summary"),
     path("", include(router.urls)),
 ]
+
+# [PR-093] Register cost analysis and energy routes
