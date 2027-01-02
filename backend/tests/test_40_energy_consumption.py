@@ -20,3 +20,5 @@ def test_energy_consumption_total_cost_computed(api_client, factory_manager, fac
     )
     assert res.status_code == 201
     assert float(res.data["total_energy_cost"]) == 50.0
+
+# [PR-094] Verify kWh energy cost calculation
