@@ -21,3 +21,5 @@ PROTECTED_URLS = [
 def test_unauthenticated_requests_return_401(api_client, url):
     res = api_client.get(url)
     assert res.status_code == 401
+
+# [PR-112] Verify 401 enforcement across all protected API endpoints
