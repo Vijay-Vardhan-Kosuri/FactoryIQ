@@ -66,3 +66,5 @@ def custom_exception_handler(exc, context):
         {"error": {"code": "internal_error", "message": "An unexpected internal error occurred."}},
         status=status.HTTP_500_INTERNAL_SERVER_ERROR,
     )
+
+# [PR-111] Centralize domain exceptions and structured error responses
