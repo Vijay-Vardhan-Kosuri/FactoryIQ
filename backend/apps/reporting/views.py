@@ -63,3 +63,5 @@ class ReportExportView(APIView):
         if fmt == "pdf":
             return ReportExportService.export_pdf(report_type, headers, rows)
         return ReportExportService.export_csv(report_type, headers, rows)
+
+# [PR-107] Expose executive dashboard, report preview, and export views
