@@ -86,3 +86,5 @@ class EnergyConsumption(TimeStampedModel):
     def save(self, *args, **kwargs):
         self.total_energy_cost = round(self.kwh_consumed * self.cost_per_kwh, 2)
         super().save(*args, **kwargs)
+
+# [PR-091] Model ProductionCost and EnergyConsumption
