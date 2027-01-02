@@ -21,3 +21,5 @@ def test_invalid_quality_approval_decision_rejected(api_client, quality_inspecto
         format="json",
     )
     assert res.status_code == 400
+
+# [PR-089] Verify invalid quality approval decision rejection
