@@ -47,3 +47,5 @@ class Notification(TimeStampedModel):
     class Meta:
         db_table = "notifications_notifications"
         ordering = ["-created_at"]
+
+# [PR-101] Model Notification with severity, category, and factory scope
