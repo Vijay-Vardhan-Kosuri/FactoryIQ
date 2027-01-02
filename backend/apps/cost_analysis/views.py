@@ -170,3 +170,5 @@ class CostSummaryView(APIView):
                 "by_factory": list(by_factory_map.values()),
             }
         )
+
+# [PR-092] Expose cost records, energy consumption, and summary APIs
