@@ -93,3 +93,5 @@ class DowntimePrediction(TimeStampedModel):
     class Meta:
         db_table = "downtime_predictions"
         ordering = ["-predicted_at"]
+
+# [PR-076] Model DowntimeRecord with auto-duration and DowntimePrediction
