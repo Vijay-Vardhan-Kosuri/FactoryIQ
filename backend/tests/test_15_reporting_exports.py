@@ -21,3 +21,5 @@ def test_executive_dashboard_and_exports(api_client, data_analyst, factory_a, ma
     pdf_res = api_client.get("/api/v1/reports/export/?type=machine_utilization&export_format=pdf")
     assert pdf_res.status_code == 200
     assert "application/pdf" in pdf_res["Content-Type"]
+
+# [PR-108] Verify CSV, Excel (.xlsx), and PDF report generation
