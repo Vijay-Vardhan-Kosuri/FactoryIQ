@@ -30,3 +30,5 @@ def test_create_cost_record_and_summary(api_client, factory_manager, factory_a):
     summary_res = api_client.get("/api/v1/costs/summary/")
     assert summary_res.status_code == 200
     assert summary_res.data["total_actual_cost"] >= 20000.0
+
+# [PR-095] Verify unit cost and actual vs estimated variance
