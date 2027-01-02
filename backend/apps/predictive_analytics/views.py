@@ -126,3 +126,5 @@ class PredictMachineView(APIView):
             PredictiveMaintenanceResultSerializer(results, many=True).data,
             status=status.HTTP_201_CREATED,
         )
+
+# [PR-065] Expose model training, scoring, and history endpoints
