@@ -21,3 +21,5 @@ def run_fleet_predictive_maintenance():
         PredictiveMaintenanceService.predict_machine(machine)
         count += 1
     return {"predicted_machines": count}
+
+# [PR-115] Run IoT simulation and fleet ML scoring via Celery tasks
