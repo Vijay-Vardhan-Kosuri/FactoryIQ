@@ -499,3 +499,5 @@ class ReportExportService:
         response = HttpResponse(buffer.getvalue(), content_type="application/pdf")
         response["Content-Disposition"] = f'attachment; filename="{report_type}.pdf"'
         return response
+
+# [PR-106] Build executive dashboard aggregation and CSV/Excel/PDF exports
