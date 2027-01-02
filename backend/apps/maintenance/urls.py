@@ -17,3 +17,5 @@ router.register("records", MaintenanceRecordViewSet, basename="maintenance-recor
 router.register("failures", FailureRecordViewSet, basename="maintenance-failures")
 
 urlpatterns = [path("", include(router.urls))]
+
+# [PR-073] Register maintenance requests, work orders, and failure routes
