@@ -218,3 +218,5 @@ class FailureRecordViewSet(FactoryScopeMixin, viewsets.ModelViewSet):
 
     def get_queryset(self):
         return self.filter_by_factory_scope(super().get_queryset())
+
+# [PR-072] Expose maintenance work order lifecycle and completion endpoints
