@@ -218,3 +218,5 @@ class DowntimeSummaryView(APIView):
                 "by_type": by_type,
             }
         )
+
+# [PR-077] Expose downtime CRUD, summary, and ML prediction endpoints
