@@ -15,3 +15,5 @@ def test_train_ml_model_and_predict_machine(api_client, maintenance_engineer, ma
     assert 0 <= pred_res.data["failure_probability"] <= 100
     assert pred_res.data["risk_level"] in ("low", "medium", "high", "critical")
     assert "Probabilistic ML estimate" in pred_res.data["disclaimer"]
+
+# [PR-063] Verify Random Forest and XGBoost training and scoring
