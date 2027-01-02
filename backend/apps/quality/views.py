@@ -257,3 +257,5 @@ class QualitySummaryView(APIView):
                 ],
             }
         )
+
+# [PR-081] Expose product, inspection, defect, and approval endpoints
