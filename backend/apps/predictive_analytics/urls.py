@@ -19,3 +19,5 @@ urlpatterns = [
     path("predict/", PredictMachineView.as_view(), name="predictive-run"),
     path("", include(router.urls)),
 ]
+
+# [PR-066] Register predictive maintenance API routes
