@@ -15,3 +15,5 @@ class NotificationConsumer(AsyncJsonWebsocketConsumer):
 
     async def notify(self, event):
         await self.send_json(event["data"])
+
+# [PR-103] Implement NotificationConsumer WebSocket handler
