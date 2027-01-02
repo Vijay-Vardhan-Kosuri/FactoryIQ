@@ -14,3 +14,5 @@ urlpatterns = [
     path("summary/", QualitySummaryView.as_view(), name="quality-summary"),
     path("", include(router.urls)),
 ]
+
+# [PR-082] Register quality control API routes
