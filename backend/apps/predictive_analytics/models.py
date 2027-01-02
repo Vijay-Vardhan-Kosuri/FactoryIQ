@@ -93,3 +93,5 @@ class PredictiveMaintenanceResult(TimeStampedModel):
             models.Index(fields=["machine", "predicted_at"]),
             models.Index(fields=["risk_level", "predicted_at"]),
         ]
+
+# [PR-062] Model MLModelVersion and PredictiveMaintenanceResult
